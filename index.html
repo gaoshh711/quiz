@@ -12,42 +12,24 @@
         <div class="navbar-brand">🧩 Faded Parsons Problems</div>
     </nav>
 
-    <div class="container">
-		<p>This website lets you work on Faded Parsons Problems, a type of
-		programming exercise where you rearrange blocks of code and fill in blanks
-		to create a working program. You can learn more about Faded Parsons Problems
-		in <a target="_blank" href="https://dl.acm.org/doi/10.1145/3411764.3445228">
-			Nate Weinman's CHI 2021 paper</a>.
-
-		<p>The problems hosted here are all in Python 3 and checked for correctness using <a target="_blank" href="https://docs.python.org/3/library/doctest.html">doctests</a>.
-	    </p>
-
-        <p>Here's a (non-comprehensive) list of the problem hosted here:</p>
-
-		<ul>
-			<li><a href="problem.html?name=greater_num">greater_num</a> (Conditionals)</li>
-			<li><a href="problem.html?name=hello_world">hello_world</a> (Conditionals)</li>
-			<li><a href="problem.html?name=assign_grade">assign_grade</a> (Conditionals)</li>
-			<li><a href="problem.html?name=count_evens">count_evens</a> (Loops)</li>
-			<li><a href="problem.html?name=count_multiples">count_multiples</a> (Loops)</li>
-			<li><a href="problem.html?name=average_scores">average_scores</a> (Loops+Lists)</li>
-			<li><a href="problem.html?name=concatenator">concatenator</a> (Loops+Lists)</li>
-			<li><a href="problem.html?name=double_time">double_time</a> (List Mutation)</li>
-			<li><a href="problem.html?name=sum_grid">sum_grid</a> (Nested Lists)</li>
-			<li><a href="problem.html?name=contains_15row">contains_15row</a> (Nested Lists)</li>
-			<li><a href="problem.html?name=count_unread_books">count_unread_books</a> (Dicts)</li>
-			<li><a href="problem.html?name=plant">plant</a> (Classes)</li>
-			<li><a href="problem.html?name=movie_purchase">movie_purchase</a> (Classes)</li>
-			<li><a href="problem.html?name=player">player</a> (Classes)</li>
-			<li><a href="problem.html?name=clothing">clothing</a> (Classes)</li>
-		</ul>
-
-		<p>If you're a teacher and would like to host your own problems,
-			<a target="blank" href="https://github.com/pamelafox/faded-parsons-static">
-				check the Github repository for more instructions.
+    <main class="container landing-shell">
+		<p class="landing-kicker">Faded Parsons · Python</p>
+		<h1>选择一套编程答题卷</h1>
+		<p class="landing-intro">每套包含 5 道题，覆盖序列、搜索、图、动态规划与递归结构。</p>
+		<div class="paper-grid">
+			<a class="paper-card" href="problem.html?set=1">
+				<span>SET 01</span>
+				<h2>第一套卷</h2>
+				<p>各知识点的第一题</p>
+				<strong>开始答题 →</strong>
 			</a>
-		</p>
-
-    </div>
+			<a class="paper-card" href="problem.html?set=2">
+				<span>SET 02</span>
+				<h2>第二套卷</h2>
+				<p>各知识点的第二题</p>
+				<strong>开始答题 →</strong>
+			</a>
+		</div>
+    </main>
 </body>
 </html>

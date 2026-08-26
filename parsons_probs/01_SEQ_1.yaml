@@ -1,0 +1,24 @@
+problem_name: FPP-SEQ-01
+include_debug_blocks: false
+
+problem_description: |
+  <p>完成 <code>longest_rise(nums)</code>，返回列表中最长的“严格连续上升”片段长度；空列表返回 <code>0</code>。</p>
+  <pre><code>&gt;&gt;&gt; longest_rise([1, 2, 3, 2, 4])
+  3
+  &gt;&gt;&gt; longest_rise([1, 2, 2, 3])
+  2</code></pre>
+  <p>空1：<code>0</code> / <code>1</code> / <code>2</code><br>
+  空2：<code>&gt;</code> / <code>&gt;=</code> / <code>&lt;</code><br>
+  空3：<code>current</code> / <code>nums[i]</code> / <code>i</code></p>
+
+code_lines: |
+  def longest_rise(nums):
+      if not nums:\n        return 0\n    current = best = 1
+      for i in range(!BLANK, len(nums)):
+          if nums[i] !BLANK nums[i - 1]:
+              current += 1
+          else:\n            current = 1
+          best = max(best, !BLANK)
+      return best
+
+test_fn: longest_rise

@@ -12,14 +12,27 @@
         <div class="navbar-brand">🧩 Faded Parsons Problems</div>
     </nav>
 
-    <div class="container">
+    <main class="container exam-shell">
+        <header class="exam-header">
+            <span id="set-number" class="set-number"></span>
+            <div>
+                <h1 id="set-title"></h1>
+                <p>5 道题 · 每个知识点 1 题 · 请完成所有代码块与填空</p>
+            </div>
+        </header>
+        <div class="set-actions" aria-label="整套试卷操作">
+            <span>核对结果不会显示在页面中</span>
+            <div>
+                <button id="complete-set" type="button" class="btn btn-primary">完成整套</button>
+                <button id="export-set" type="button" class="btn btn-outline-dark ml-2">导出整套</button>
+            </div>
+        </div>
         <div id="problem-wrapper"></div>
-    </div>
-<!-- jQuery, jQueryUI, and Pyodide are all loaded via CDN. Other dependencies are bundled. -->
+    </main>
+<!-- jQuery and jQueryUI are loaded via CDN. Other dependencies are bundled. -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js" crossorigin="anonymous"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.js" crossorigin="anonymous"></script>
 <script src="js/jquery.ui.touch-punch.js"></script>
-<script src="https://cdn.jsdelivr.net/pyodide/v0.19.0/full/pyodide.js"></script>
 <script src="js-parsons/parsons.js"></script>
 <script src="dist/bundle.js" type="module"></script>
 <script type="module">

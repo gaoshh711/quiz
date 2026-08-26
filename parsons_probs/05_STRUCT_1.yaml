@@ -1,0 +1,27 @@
+problem_name: FPP-STRUCT-01
+blank_answers:
+  - "None"
+  - "and"
+  - "leaf_paths(left) + leaf_paths(right)"
+
+problem_description: |
+  <p>二叉树用 <code>None</code> 或 <code>{"value": 值, "left": 子树, "right": 子树}</code> 表示。完成 <code>leaf_paths(tree)</code>，按从左到右的顺序返回所有根到叶路径；每条路径为元组。</p>
+  <pre><code>&gt;&gt;&gt; leaf_paths(None)
+  []
+  &gt;&gt;&gt; leaf_paths({"value": 1, "left": None, "right": None})
+  [(1,)]</code></pre>
+  <p>空1：<code>False</code> / <code>{}</code> / <code>None</code><br>
+  空2：<code>or</code> / <code>and</code> / <code>and not</code><br>
+  空3：<code>leaf_paths(right) + leaf_paths(left)</code> / <code>leaf_paths(left)</code> / <code>leaf_paths(left) + leaf_paths(right)</code></p>
+
+code_lines: |
+  def leaf_paths(tree):
+      if tree is !BLANK:
+          return []
+      value = tree["value"]\n    left, right = tree["left"], tree["right"]
+      if left is None !BLANK right is None:
+          return [(value,)]
+      else:\n        children = !BLANK
+      return [(value,) + path for path in children]
+
+test_fn: leaf_paths

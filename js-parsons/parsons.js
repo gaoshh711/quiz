@@ -36,7 +36,8 @@
 				.replace(givenIndentRegexp, '')
 				.replace(trimRegexp, '$1')
 				.replace(/\\n/g, '\n');
-			this.indent = codestring.length - codestring.replace(/^\s+/, '').length;
+			this.indent =
+				(codestring.length - codestring.replace(/^\s+/, '').length) / 4;
 		}
 	};
 
@@ -60,7 +61,7 @@
 		};
 
 		this.options = $.extend({}, defaults, options);
-		this.id_prefix = 'sortable-codeline';
+		this.id_prefix = options.idPrefix || 'sortable-codeline';
 
 		// translate trash_label and solution_label
 		if (!this.options['trash_label']) {
@@ -187,64 +188,41 @@
 		});
 	};
 
-	ParsonsWidget.prototype.solutionCode = function () {
-		const indentConstant = '    ';
-		let solutionCode = '';
+	ParsonsWidget.prototype.grade = function (blankAnswers) {
 		const lines = this.getModifiedCode(
 			this.options.sortableId.querySelector('ul')
 		);
-		for (let i = 0; i < lines.length; i++) {
-			let codeClone = document.getElementById(lines[i].id).cloneNode(true);
-			codeClone.querySelectorAll('input').forEach(function (inp) {
-				inp.replaceWith(inp.value);
-			});
-			codeClone.querySelectorAll('.line-number').forEach(function (elem) {
-				elem.remove();
-			});
-			codeClone.innerText = codeClone.innerText.trimRight();
-			solutionCode +=
-				indentConstant.repeat(lines[i].indent) + codeClone.innerText + '\n';
-		}
-		return solutionCode;
-	};
+		let incorrectLines = 0;
+		let incorrectBlanks = 0;
+		let blankIndex = 0;
 
-	ParsonsWidget.prototype.reprCode = function () {
-		var reprCodeSoln = '';
-		var reprCodeNonSoln = '';
-		var lines = this.getModifiedCode(
-			this.options.sortableId.querySelector('ul')
-		);
-		var lines_in_soln = [];
-		// find lines in solution
-		for (let i = 0; i < lines.length; i++) {
-			lines_in_soln.push(lines[i].id);
-			let blankText = '';
-			let yamlConfigClone = document
-				.getElementById(lines[i].id)
-				.cloneNode(true);
-			yamlConfigClone.querySelectorAll('input').forEach(function (inp) {
-				inp.replaceWith('!BLANK');
-				blankText += ' #blank' + inp.value;
-			});
-			yamlConfigClone.innerText = yamlConfigClone.innerText.trimRight();
-			let line = yamlConfigClone.innerText;
-			line = line + ` #${lines[i].indent}given` + blankText;
-			reprCodeSoln += line + '\n';
-		}
-		for (let i = 0; i < this.modified_lines.length; i++) {
-			if (!lines_in_soln.includes(this.modified_lines[i].id)) {
-				let yamlConfigClone = document
-					.getElementById(this.modified_lines[i].id)
-					.cloneNode(true);
-				yamlConfigClone.querySelectorAll('input').forEach(function (inp) {
-					inp.replaceWith('!BLANK');
-				});
-				yamlConfigClone.innerText = yamlConfigClone.innerText.trimRight();
-				let line = yamlConfigClone.innerText;
-				reprCodeNonSoln += line + '\n';
+		this.model_solution.forEach((expected, index) => {
+			const actual = lines[index];
+			if (
+				!actual ||
+				actual.orig !== expected.orig ||
+				actual.indent !== expected.indent
+			) {
+				incorrectLines++;
 			}
-		}
-		return reprCodeSoln + reprCodeNonSoln;
+
+			document
+				.getElementById(expected.id)
+				.querySelectorAll('input')
+				.forEach((input) => {
+					if (input.value.trim() !== blankAnswers[blankIndex]) {
+						incorrectBlanks++;
+					}
+					blankIndex++;
+				});
+		});
+
+		return {
+			total_lines: this.model_solution.length,
+			total_blanks: blankAnswers.length,
+			incorrect_lines: incorrectLines,
+			incorrect_blanks: incorrectBlanks,
+		};
 	};
 
 	/**

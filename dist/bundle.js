@@ -3846,8 +3846,6 @@ var jsYaml = {
 	safeDump: safeDump
 };
 
-const veryLocalStorage = {};
-
 function supportsStorage() {
 	try {
 		return 'localStorage' in window && window['localStorage'] !== null;
@@ -3856,191 +3854,10 @@ function supportsStorage() {
 	}
 }
 
-function get(key, defaultValue) {
-	let value;
-	if (!supportsStorage()) {
-		value = veryLocalStorage[key];
-	} else {
-		value = localStorage.getItem(key);
-	}
-	return value === null || typeof value === 'undefined' ? defaultValue : value;
-}
-
 function set(key, value) {
-	if (!supportsStorage()) {
-		veryLocalStorage[key] = value;
-	} else {
+	if (!supportsStorage()) ; else {
 		localStorage.setItem(key, value);
 	}
-}
-
-function findNextUnindentedLine(lines, start) {
-	/*
-    Finds the next piece of unindented code in the file. Ignores empty lines and lines
-    that start with a space or tab. Returns len(lines) if no unindented line found.
-    */
-	let lineNum = start;
-	while (lineNum < lines.length) {
-		const line = lines[lineNum];
-		if (!(line == '' || line[0] == ' ' || line[0] == '\t' || line[0] == '\n')) {
-			break;
-		}
-		lineNum++;
-	}
-	return lineNum;
-}
-
-function countDocstringLines(lines) {
-	let startLine = -1;
-	let inDocstring = false;
-	lines.forEach((line, i) => {
-		if (line.trim().includes('"""')) {
-			if (inDocstring) {
-				startLine = i + 1;
-				return;
-			}
-			inDocstring = true;
-		}
-	});
-	return startLine;
-}
-
-function extractError(error, numDocstringLines) {
-	let startI = -1;
-	let endI = -1;
-	let lineNum;
-	const errorLines = error.split('\n');
-	for (var i = errorLines.length - 1; i >= 0; i--) {
-		let line = errorLines[i];
-		if (line.startsWith('SyntaxError') || line.startsWith('IndentationError')) {
-			endI = i;
-		} else if (line.includes('File "<exec>", line')) {
-			lineNum = parseInt(line.split(', line ')[1], 10);
-			lineNum -= numDocstringLines - 1;
-			startI = i;
-			break;
-		}
-	}
-	if (startI == -1 || endI == -1) {
-		return 'No error report found.';
-	} else {
-		return (
-			`Error at line ${lineNum}:\n` +
-			errorLines.slice(startI + 1, endI + 1).join('\n')
-		);
-	}
-}
-
-function cleanupDoctestResults(resultsStr) {
-	let keptLines = [];
-	let inKeepRange = false;
-	resultsStr.split('\n').forEach((line) => {
-		if (line.startsWith('File "__main__"')) {
-			inKeepRange = true;
-			return;
-		} else if (
-			line.startsWith('Trying:') ||
-			line.startsWith('1 items had no tests:')
-		) {
-			inKeepRange = false;
-		}
-		if (inKeepRange) {
-			line = line.replace('Failed example:', '\n❌ Failed example:');
-			keptLines.push(line);
-		}
-	});
-	return keptLines.join('\n');
-}
-
-function prepareCode(submittedCode, codeHeader) {
-	submittedCode += '\n';
-	let lines = codeHeader.split('\n');
-	const startLine = countDocstringLines(lines);
-	const codeLines = submittedCode.split('\n');
-	if (!(codeLines[0].includes('def') || codeLines[0].includes('class'))) {
-		return {
-			status: 'fail',
-			header: 'Error running tests',
-			details: 'First code line must be `def` or `class` declaration',
-		};
-	}
-	// Remove function def or class declaration statement, its relied on elsewhere
-	codeLines.shift();
-
-	let line = findNextUnindentedLine(codeLines, 0);
-	if (line != codeLines.length) {
-		return {
-			status: 'fail',
-			header: 'Error running tests',
-			details:
-				'All lines in a function or class definition should be indented at least once. It looks like you have a line that has no indentation.',
-		};
-	}
-	const linesToPreserve = lines.slice(0, startLine);
-	const endOfReplaceLines = findNextUnindentedLine(lines, startLine);
-	const extraLinesToPreserve = lines.slice(endOfReplaceLines);
-	let finalCode = [];
-	linesToPreserve.forEach((line) => {
-		finalCode.push(line);
-	});
-	codeLines.forEach((line) => {
-		finalCode.push(line);
-	});
-	extraLinesToPreserve.forEach((line) => {
-		finalCode.push(line);
-	});
-	// Redirects stdout so we can return it
-	finalCode.push('import sys');
-	finalCode.push('import io');
-	finalCode.push('sys.stdout = io.StringIO()');
-	// Runs the doctests
-	finalCode.push('import doctest');
-	finalCode.push('doctest.testmod(verbose=True)');
-	finalCode = finalCode.join('\n');
-
-	return {
-		status: 'success',
-		header: 'Running tests...',
-		code: finalCode,
-		startLine: startLine,
-	};
-}
-
-function processTestResults(outputStr) {
-	const summaryRe = /(\d+)\spassed\sand\s(\d+)\sfailed./;
-	const summaryMatches = outputStr.match(summaryRe);
-	if (summaryMatches) {
-		const successCount = parseInt(summaryMatches[1], 10);
-		const failCount = parseInt(summaryMatches[2], 10);
-		const totalCount = successCount + failCount;
-		const doctestResults = cleanupDoctestResults(outputStr);
-		return {
-			status: successCount == totalCount ? 'pass' : 'fail',
-			header: `${successCount} of ${totalCount} tests passed`,
-			details: doctestResults,
-		};
-	}
-}
-
-function processTestError(error, startLine) {
-	if (error.message.startsWith('Traceback')) {
-		return {
-			status: 'fail',
-			header: 'Syntax error',
-			details: extractError(error.message, startLine),
-		};
-	} else if (error.message == 'Infinite loop') {
-		return {
-			status: 'fail',
-			header: 'Infinite loop',
-			details:
-				'Your code did not finish executing within 60 seconds. Please look to see if you accidentally coded an infinite loop.',
-		};
-	}
-	return {
-		status: 'fail',
-		header: 'Unexpected error occurred',
-	};
 }
 
 /**
@@ -4048,7 +3865,7 @@ function processTestError(error, startLine) {
  * Copyright 2019 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const t$2=window.ShadowRoot&&(void 0===window.ShadyCSS||window.ShadyCSS.nativeShadow)&&"adoptedStyleSheets"in Document.prototype&&"replace"in CSSStyleSheet.prototype,e$7=Symbol(),n$5=new WeakMap;class s$3{constructor(t,n,s){if(this._$cssResult$=!0,s!==e$7)throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");this.cssText=t,this.t=n;}get styleSheet(){let e=this.o;const s=this.t;if(t$2&&void 0===e){const t=void 0!==s&&1===s.length;t&&(e=n$5.get(s)),void 0===e&&((this.o=e=new CSSStyleSheet).replaceSync(this.cssText),t&&n$5.set(s,e));}return e}toString(){return this.cssText}}const o$6=t=>new s$3("string"==typeof t?t:t+"",void 0,e$7),r$3=(t,...n)=>{const o=1===t.length?t[0]:n.reduce(((e,n,s)=>e+(t=>{if(!0===t._$cssResult$)return t.cssText;if("number"==typeof t)return t;throw Error("Value passed to 'css' function must be a 'css' function result: "+t+". Use 'unsafeCSS' to pass non-literal values, but take care to ensure page security.")})(n)+t[s+1]),t[0]);return new s$3(o,t,e$7)},i$2=(e,n)=>{t$2?e.adoptedStyleSheets=n.map((t=>t instanceof CSSStyleSheet?t:t.styleSheet)):n.forEach((t=>{const n=document.createElement("style"),s=window.litNonce;void 0!==s&&n.setAttribute("nonce",s),n.textContent=t.cssText,e.appendChild(n);}));},S$1=t$2?t=>t:t=>t instanceof CSSStyleSheet?(t=>{let e="";for(const n of t.cssRules)e+=n.cssText;return o$6(e)})(t):t;
+const t$2=window.ShadowRoot&&(void 0===window.ShadyCSS||window.ShadyCSS.nativeShadow)&&"adoptedStyleSheets"in Document.prototype&&"replace"in CSSStyleSheet.prototype,e$7=Symbol(),n$5=new WeakMap;class s$3{constructor(t,n,s){if(this._$cssResult$=!0,s!==e$7)throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");this.cssText=t,this.t=n;}get styleSheet(){let e=this.o;const s=this.t;if(t$2&&void 0===e){const t=void 0!==s&&1===s.length;t&&(e=n$5.get(s)),void 0===e&&((this.o=e=new CSSStyleSheet).replaceSync(this.cssText),t&&n$5.set(s,e));}return e}toString(){return this.cssText}}const o$6=t=>new s$3("string"==typeof t?t:t+"",void 0,e$7),i$2=(e,n)=>{t$2?e.adoptedStyleSheets=n.map((t=>t instanceof CSSStyleSheet?t:t.styleSheet)):n.forEach((t=>{const n=document.createElement("style"),s=window.litNonce;void 0!==s&&n.setAttribute("nonce",s),n.textContent=t.cssText,e.appendChild(n);}));},S$1=t$2?t=>t:t=>t instanceof CSSStyleSheet?(t=>{let e="";for(const n of t.cssRules)e+=n.cssText;return o$6(e)})(t):t;
 
 /**
  * @license
@@ -4100,54 +3917,6 @@ const t={ATTRIBUTE:1,CHILD:2,PROPERTY:3,BOOLEAN_ATTRIBUTE:4,EVENT:5,ELEMENT:6},e
  * SPDX-License-Identifier: BSD-3-Clause
  */const e=()=>new o;class o{}const h=new WeakMap,n=e$4(class extends d{render(t){return w}update(t,[s]){var e;const o=s!==this.Y;return o&&void 0!==this.Y&&this.rt(void 0),(o||this.lt!==this.ct)&&(this.Y=s,this.dt=null===(e=t.options)||void 0===e?void 0:e.host,this.rt(this.ct=t.element)),w}rt(i){var t;if("function"==typeof this.Y){const s=null!==(t=this.dt)&&void 0!==t?t:globalThis;let e=h.get(s);void 0===e&&(e=new WeakMap,h.set(s,e)),void 0!==e.get(this.Y)&&this.Y.call(this.dt,void 0),e.set(this.Y,i),void 0!==i&&this.Y.call(this.dt,i);}else this.Y.value=i;}get lt(){var i,t,s;return "function"==typeof this.Y?null===(t=h.get(null!==(i=this.dt)&&void 0!==i?i:globalThis))||void 0===t?void 0:t.get(this.Y):null===(s=this.Y)||void 0===s?void 0:s.value}disconnected(){this.lt===this.ct&&this.rt(void 0);}reconnected(){this.rt(this.ct);}});
 
-class LoaderElement extends s {
-	static styles = r$3`
-		.loader {
-			border: 4px solid #f3f3f3;
-			border-radius: 50%;
-			border-top: 4px solid #444444;
-			width: 6px;
-			height: 6px;
-			animation: spin 1s linear infinite;
-			display: inline-block;
-		}
-
-		@keyframes spin {
-			100% {
-				transform: rotate(360deg);
-			}
-		}
-	`;
-
-	render() {
-		return $`<div class="loader"></div>`;
-	}
-}
-
-customElements.define('loader-element', LoaderElement);
-
-class TestResultsElement extends s {
-	static properties = {
-		status: {type: String},
-		header: {type: String},
-		details: {type: String},
-	};
-
-	createRenderRoot() {
-		return this;
-	}
-
-	render() {
-		return $`<div class="testcase ${this.status}">
-						<span class="msg">${this.header}</span>
-						</div>
-						<pre><code>${this.details}</code></pre></div>
-					</div>`;
-	}
-}
-
-customElements.define('test-results-element', TestResultsElement);
-
 /* global ParsonsWidget */
 
 class ProblemElement extends s {
@@ -4155,24 +3924,10 @@ class ProblemElement extends s {
 		name: {type: String},
 		description: {type: String},
 		codeLines: {type: String},
-		codeHeader: {type: String},
-		isLoading: {type: Boolean},
-		enableRun: {type: Boolean, default: false},
-		runStatus: {type: String},
-		resultsStatus: {type: String},
-		resultsHeader: {type: String},
-		resultsDetails: {type: String},
+		blankAnswers: {type: Array},
+		problemTitle: {type: String},
+		questionNumber: {type: Number},
 	};
-
-	static styles = r$3`
-		.starter {
-			width: 40%;
-		}
-		.solution {
-			width: 58%;
-			margin-left: 2%;
-		}
-	`;
 
 	starterRef = e();
 	solutionRef = e();
@@ -4182,23 +3937,16 @@ class ProblemElement extends s {
 	}
 
 	render() {
-		let results =
-			'Test results will appear here after clicking "Run Tests" above.';
-		if (this.resultsStatus) {
-			results = $`<test-results-element
-				status=${this.resultsStatus}
-				header=${this.resultsHeader}
-				details=${this.resultsDetails}
-			></test-results-element>`;
-		}
-
 		return $`
-			<div class="row mt-3">
+			<section class="question-heading">
+				<span
+					>QUESTION ${String(this.questionNumber).padStart(2, '0')}</span
+				>
+				<h2>${this.problemTitle}</h2>
+			</section>
+			<div class="row">
 				<div class="col-sm-12">
 					<div class="card">
-						<div class="card-header">
-							<h3>Problem Statement</h3>
-						</div>
 						<div class="card-body">${o$2(this.description)}</div>
 					</div>
 				</div>
@@ -4217,36 +3965,6 @@ class ProblemElement extends s {
 								class="sortable-code solution"
 							></div>
 							<div style="clear:both"></div>
-							<div class="row float-right">
-								<div class="col-sm-12">
-									<span style="margin-right: 8px">
-										${this.runStatus &&
-										$`<loader-element></loader-element>`}
-										${this.runStatus}
-									</span>
-									<button
-										@click=${this.onRun}
-										type="button"
-										class="btn btn-primary"
-										?disabled=${!this.enableRun}
-									>
-										Run Tests
-									</button>
-								</div>
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
-
-			<div class="row mt-4">
-				<div class="col-sm-12">
-					<div class="card">
-						<div class="card-header">
-							<h4>Test Cases</h4>
-						</div>
-						<div id="test_description">
-							<div class="card-body">${results}</div>
 						</div>
 					</div>
 				</div>
@@ -4258,122 +3976,102 @@ class ProblemElement extends s {
 		this.parsonsWidget = new ParsonsWidget({
 			sortableId: this.solutionRef.value,
 			trashId: this.starterRef.value,
+			idPrefix: `sortable-${this.name}-`,
 		});
 		this.parsonsWidget.init(this.codeLines);
 		this.parsonsWidget.alphabetize();
 	}
 
-	onRun() {
-		this.runStatus = 'Running code...';
-		this.dispatchEvent(
-			new CustomEvent('run', {
-				detail: {
-					code: this.parsonsWidget.solutionCode(),
-					repr: this.parsonsWidget.reprCode(),
-				},
-			})
-		);
+	submission() {
+		return {
+			problem: this.name,
+			...this.parsonsWidget.grade(this.blankAnswers),
+		};
 	}
 }
 
 customElements.define('problem-element', ProblemElement);
 
-class FiniteWorker {
-	constructor(code) {
-		this.gotCalledBack = false;
+const LS_RESULT = '-result';
+const SETS = {
+	1: ['01_SEQ_1', '02_SEARCH_1', '03_GRAPH_1', '04_DP_1', '05_STRUCT_1'],
+	2: ['01_SEQ_2', '02_SEARCH_2', '03_GRAPH_2', '04_DP_2', '05_STRUCT_2'],
+};
 
-		this.worker = new Worker('dist/worker.js');
-		this.worker.onmessage = this.handleMessage.bind(this);
-
-		return new Promise((resolve) => {
-			window.setTimeout(this.finishIt.bind(this), 1000 * 60);
-			this.worker.postMessage(code);
-			this.resolve = resolve;
-		});
-	}
-
-	finishIt() {
-		if (!this.gotCalledBack) {
-			this.worker.terminate();
-			this.resolve({error: {message: 'Infinite loop'}});
-		}
-	}
-
-	handleMessage(event) {
-		this.gotCalledBack = true;
-		this.resolve(event.data);
-	}
-}
-
-const LS_REPR = '-repr';
-let probEl;
-
-function initWidget() {
-	let params = new URL(document.location).searchParams;
-	let problemName = params.get('name');
-
-	const fetchConf = fetch(`parsons_probs/${problemName}.yaml`).then((res) =>
-		res.text()
+async function initWidget() {
+	const params = new URL(document.location).searchParams;
+	const setNumber = params.get('set') === '2' ? '2' : '1';
+	const configs = await Promise.all(
+		SETS[setNumber].map(async (name) => ({
+			name,
+			config: jsYaml.load(
+				await fetch(`parsons_probs/${name}.yaml`).then((res) => res.text())
+			),
+		}))
 	);
-	const fetchFunc = fetch(`parsons_probs/${problemName}.py`).then((res) =>
-		res.text()
-	);
-	const allData = Promise.all([fetchConf, fetchFunc]);
 
-	allData.then((res) => {
-		const [config, func] = res;
-		const configYaml = jsYaml.load(config);
-		const probDescription = configYaml['problem_description'];
-		let codeLines =
-			configYaml['code_lines'] +
-			"\nprint('DEBUG:', !BLANK)" +
-			"\nprint('DEBUG:', !BLANK)" +
-			'\n# !BLANK' +
-			'\n# !BLANK';
-		const localRepr = get(problemName + LS_REPR);
-		if (localRepr) {
-			codeLines = localRepr;
-		}
-		probEl = document.createElement('problem-element');
-		probEl.setAttribute('name', problemName);
-		probEl.setAttribute('description', probDescription);
-		probEl.setAttribute('codeLines', codeLines);
-		probEl.setAttribute('codeHeader', func);
-		probEl.setAttribute('runStatus', 'Loading Pyodide...');
-		probEl.addEventListener('run', (e) => {
-			handleSubmit(e.detail.code, e.detail.repr, func);
-		});
-		probEl.setAttribute('enableRun', 'enableRun');
-		probEl.setAttribute('runStatus', '');
-		document.getElementById('problem-wrapper').appendChild(probEl);
+	document.title = `Faded Parsons 第 ${setNumber} 套卷`;
+	document.getElementById('set-number').textContent = `SET 0${setNumber}`;
+	document.getElementById('set-title').textContent = `第 ${setNumber} 套卷`;
+
+	const wrapper = document.getElementById('problem-wrapper');
+	configs.forEach(({name, config}, index) => {
+		const problem = document.createElement('problem-element');
+		problem.name = name;
+		problem.description = config['problem_description'];
+		problem.codeLines = config['code_lines'];
+		problem.blankAnswers = config['blank_answers'];
+		problem.problemTitle = config['problem_name'];
+		problem.questionNumber = index + 1;
+		wrapper.appendChild(problem);
+	});
+
+	document.getElementById('complete-set').addEventListener('click', () => {
+		saveResult(setNumber, collectResult(setNumber));
+	});
+	document.getElementById('export-set').addEventListener('click', () => {
+		const result = collectResult(setNumber);
+		saveResult(setNumber, result);
+		downloadResult(setNumber, result);
 	});
 }
 
-async function handleSubmit(submittedCode, reprCode, codeHeader) {
-	let testResults = prepareCode(submittedCode, codeHeader);
+function collectResult(setNumber) {
+	const problems = Array.from(
+		document.querySelectorAll('problem-element'),
+		(problem) => problem.submission()
+	);
+	return {
+		set: Number(setNumber),
+		completed_at: new Date().toISOString(),
+		totals: {
+			questions: problems.length,
+			incorrect_lines: problems.reduce(
+				(total, problem) => total + problem.incorrect_lines,
+				0
+			),
+			incorrect_blanks: problems.reduce(
+				(total, problem) => total + problem.incorrect_blanks,
+				0
+			),
+		},
+		problems,
+	};
+}
 
-	if (testResults.code) {
-		try {
-			const code = testResults.code + '\nsys.stdout.getvalue()';
-			const {results, error} = await new FiniteWorker(code);
-			if (results) {
-				testResults = processTestResults(results);
-			} else {
-				testResults = processTestError(error, testResults.startLine);
-			}
-		} catch (e) {
-			console.warn(
-				`Error in pyodideWorker at ${e.filename}, Line: ${e.lineno}, ${e.message}`
-			);
-		}
-	}
+function saveResult(setNumber, result) {
+	set(`set-${setNumber}${LS_RESULT}`, JSON.stringify(result));
+}
 
-	probEl.setAttribute('runStatus', '');
-	probEl.setAttribute('resultsStatus', testResults.status);
-	probEl.setAttribute('resultsHeader', testResults.header);
-	probEl.setAttribute('resultsDetails', testResults.details);
-
-	set(probEl.getAttribute('name') + LS_REPR, reprCode);
+function downloadResult(setNumber, result) {
+	const url = URL.createObjectURL(
+		new Blob([JSON.stringify(result, null, 2)], {type: 'application/json'})
+	);
+	const link = document.createElement('a');
+	link.href = url;
+	link.download = `fpp-set-${setNumber}-result.json`;
+	link.click();
+	URL.revokeObjectURL(url);
 }
 
 export { initWidget };

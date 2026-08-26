@@ -1,0 +1,24 @@
+problem_name: FPP-SEQ-02
+blank_answers: ["k", "i - k", "window"]
+
+problem_description: |
+  <p>完成 <code>max_window_sum(nums, k)</code>，返回长度恰好为 <code>k</code> 的连续窗口的最大元素和。保证 <code>1 &lt;= k &lt;= len(nums)</code>。</p>
+  <pre><code>&gt;&gt;&gt; max_window_sum([4, -1, 2, 10, -3], 2)
+  12
+  &gt;&gt;&gt; max_window_sum([-5, -2, -3], 2)
+  -5</code></pre>
+  <p>空1：<code>k - 1</code> / <code>k</code> / <code>k + 1</code><br>
+  空2：<code>i - 1</code> / <code>i - k</code> / <code>i</code><br>
+  空3：<code>window</code> / <code>leaving</code> / <code>nums[i]</code></p>
+
+code_lines: |
+  def max_window_sum(nums, k):
+      window = sum(nums[:!BLANK])
+      best = window
+      for i in range(k, len(nums)):
+          leaving = nums[!BLANK]
+          window = window - leaving + nums[i]
+          best = max(best, !BLANK)
+      return best
+
+test_fn: max_window_sum

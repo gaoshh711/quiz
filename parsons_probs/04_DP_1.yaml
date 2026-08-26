@@ -1,0 +1,24 @@
+problem_name: FPP-DP-01
+blank_answers: ["amount + 1", "total - coin", "== impossible"]
+
+problem_description: |
+  <p>完成 <code>min_coins(coins, amount)</code>。硬币面额均为正整数，每种可重复使用；返回凑成 <code>amount</code> 的最少硬币数，不可达时返回 <code>-1</code>。</p>
+  <pre><code>&gt;&gt;&gt; min_coins([1, 3, 4], 6)
+  2
+  &gt;&gt;&gt; min_coins([2, 4], 7)
+  -1</code></pre>
+  <p>空1：<code>0</code> / <code>amount</code> / <code>amount + 1</code><br>
+  空2：<code>coin</code> / <code>total</code> / <code>total - coin</code><br>
+  空3：<code>== 0</code> / <code>&lt; impossible</code> / <code>== impossible</code></p>
+
+code_lines: |
+  def min_coins(coins, amount):
+      impossible = !BLANK\n    dp = [0] + [impossible] * amount
+      for total in range(1, amount + 1):
+          for coin in coins:
+              if coin <= total:
+                  candidate = dp[!BLANK] + 1\n                if candidate < dp[total]:
+                      dp[total] = candidate
+      return -1 if dp[amount] !BLANK else dp[amount]
+
+test_fn: min_coins

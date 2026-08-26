@@ -1,0 +1,24 @@
+problem_name: FPP-SEARCH-02
+blank_answers: ["n + 1", "lo + 1 < hi", "mid * mid <= n"]
+
+problem_description: |
+  <p>完成 <code>floor_sqrt(n)</code>，返回非负整数 <code>n</code> 的平方根向下取整值。</p>
+  <pre><code>&gt;&gt;&gt; floor_sqrt(15)
+  3
+  &gt;&gt;&gt; floor_sqrt(16)
+  4</code></pre>
+  <p>空1：<code>1</code> / <code>n // 2</code> / <code>n + 1</code><br>
+  空2：<code>lo &lt; hi</code> / <code>lo + 1 &lt; hi</code> / <code>lo + 2 &lt; hi</code><br>
+  空3：<code>mid * mid &lt; n</code> / <code>mid * mid &lt;= n</code> / <code>mid * mid &gt;= n</code></p>
+
+code_lines: |
+  def floor_sqrt(n):
+      lo, hi = 0, !BLANK
+      while !BLANK:
+          mid = (lo + hi) // 2
+          if !BLANK:\n            lo = mid
+          else:
+              hi = mid
+      return lo
+
+test_fn: floor_sqrt
