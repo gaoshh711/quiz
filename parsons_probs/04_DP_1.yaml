@@ -7,9 +7,6 @@ problem_description: |
   2
   &gt;&gt;&gt; min_coins([2, 4], 7)
   -1</code></pre>
-  <p>空1：<code>0</code> / <code>amount</code> / <code>amount + 1</code><br>
-  空2：<code>coin</code> / <code>total</code> / <code>total - coin</code><br>
-  空3：<code>== 0</code> / <code>&lt; impossible</code> / <code>== impossible</code></p>
 
 code_lines: |
   def min_coins(coins, amount):

@@ -7,9 +7,6 @@ problem_description: |
   12
   &gt;&gt;&gt; max_window_sum([-5, -2, -3], 2)
   -5</code></pre>
-  <p>空1：<code>k - 1</code> / <code>k</code> / <code>k + 1</code><br>
-  空2：<code>i - 1</code> / <code>i - k</code> / <code>i</code><br>
-  空3：<code>window</code> / <code>leaving</code> / <code>nums[i]</code></p>
 
 code_lines: |
   def max_window_sum(nums, k):

@@ -10,9 +10,6 @@ problem_description: |
   True
   &gt;&gt;&gt; build_tree([2, 1, 3], [1, 2, 3])["value"]
   2</code></pre>
-  <p>空1：<code>preorder[-1]</code> / <code>inorder[0]</code> / <code>preorder[0]</code><br>
-  空2：<code>preorder.index(root)</code> / <code>len(inorder) // 2</code> / <code>inorder.index(root)</code><br>
-  空3：<code>len(left_preorder)</code> / <code>len(left_preorder) + 1</code> / <code>len(left_preorder) + 2</code></p>
 
 code_lines: |
   def build_tree(preorder, inorder):

@@ -10,9 +10,6 @@ problem_description: |
   7
   &gt;&gt;&gt; max_value([(2, 3)], 4)
   3</code></pre>
-  <p>空1：<code>1</code> / <code>capacity</code> / <code>capacity + 1</code><br>
-  空2：<code>range(weight, capacity + 1)</code> / <code>range(capacity, weight, -1)</code> / <code>range(capacity, weight - 1, -1)</code><br>
-  空3：<code>dp[c] + value</code> / <code>dp[c - weight]</code> / <code>dp[c - weight] + value</code></p>
 
 code_lines: |
   def max_value(items, capacity):

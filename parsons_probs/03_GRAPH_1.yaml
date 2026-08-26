@@ -7,9 +7,6 @@ problem_description: |
   2
   &gt;&gt;&gt; shortest_path([[0, 1], [1, 0]], (0, 0), (1, 1))
   -1</code></pre>
-  <p>空1：<code>append</code> / <code>pop</code> / <code>popleft</code><br>
-  空2：<code>in</code> / <code>not in</code> / <code>==</code><br>
-  空3：<code>distance - 1</code> / <code>distance</code> / <code>distance + 1</code></p>
 
 code_lines: |
   def shortest_path(grid, start, goal):\n    from collections import deque

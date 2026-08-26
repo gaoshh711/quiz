@@ -10,9 +10,6 @@ problem_description: |
   []
   &gt;&gt;&gt; leaf_paths({"value": 1, "left": None, "right": None})
   [(1,)]</code></pre>
-  <p>空1：<code>False</code> / <code>{}</code> / <code>None</code><br>
-  空2：<code>or</code> / <code>and</code> / <code>and not</code><br>
-  空3：<code>leaf_paths(right) + leaf_paths(left)</code> / <code>leaf_paths(left)</code> / <code>leaf_paths(left) + leaf_paths(right)</code></p>
 
 code_lines: |
   def leaf_paths(tree):

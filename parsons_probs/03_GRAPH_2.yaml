@@ -7,9 +7,6 @@ problem_description: |
   2
   &gt;&gt;&gt; count_islands([[0, 0], [0, 0]])
   0</code></pre>
-  <p>空1：<code>0</code> / <code>1</code> / <code>None</code><br>
-  空2：<code>append</code> / <code>pop</code> / <code>popleft</code><br>
-  空3：<code>in</code> / <code>not in</code> / <code>==</code></p>
 
 code_lines: |
   def count_islands(grid):

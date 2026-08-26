@@ -7,9 +7,6 @@ problem_description: |
   3
   &gt;&gt;&gt; longest_rise([1, 2, 2, 3])
   2</code></pre>
-  <p>空1：<code>0</code> / <code>1</code> / <code>2</code><br>
-  空2：<code>&gt;</code> / <code>&gt;=</code> / <code>&lt;</code><br>
-  空3：<code>current</code> / <code>nums[i]</code> / <code>i</code></p>
 
 code_lines: |
   def longest_rise(nums):
