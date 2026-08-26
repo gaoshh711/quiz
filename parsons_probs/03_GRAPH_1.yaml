@@ -7,6 +7,7 @@ problem_description: |
   2
   &gt;&gt;&gt; shortest_path([[0, 1], [1, 0]], (0, 0), (1, 1))
   -1</code></pre>
+  <small>提示：deque 是双端队列，它是一种可以从队列两端高效添加和删除元素的数据结构。和普通队列通常只在一端加入、另一端取出不同，deque 的左端和右端都可以进行插入和删除操作。</small>
 
 code_lines: |
   def shortest_path(grid, start, goal):\n    from collections import deque
