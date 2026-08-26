@@ -26,18 +26,17 @@
 		this.code = '';
 		this.indent = 0;
 		if (codestring) {
+			const indentation =
+				codestring.length - codestring.replace(/^\s+/, '').length;
 			// Consecutive lines to be dragged as a single block of code have strings "\\n" to
-			// represent newlines => replace them with actual new line characters "\n"
+			// represent newlines. Remove the block's base indent from continuation lines.
 			this.code = codestring
 				.replace(/#distractor\s*$/, '')
-				.replace(trimRegexp, '$1')
-				.replace(/\\n/g, '\n');
-			this.code = codestring
 				.replace(givenIndentRegexp, '')
 				.replace(trimRegexp, '$1')
-				.replace(/\\n/g, '\n');
-			this.indent =
-				(codestring.length - codestring.replace(/^\s+/, '').length) / 4;
+				.split('\\n' + ' '.repeat(indentation))
+				.join('\n');
+			this.indent = indentation / 4;
 		}
 	};
 
@@ -223,6 +222,19 @@
 			incorrect_lines: incorrectLines,
 			incorrect_blanks: incorrectBlanks,
 		};
+	};
+
+	ParsonsWidget.prototype.answer = function () {
+		return this.getModifiedCode(
+			this.options.sortableId.querySelector('ul')
+		).map((line) => ({
+			block: line.orig + 1,
+			indent: line.indent,
+			blanks: Array.from(
+				document.getElementById(line.id).querySelectorAll('input'),
+				(input) => input.value
+			),
+		}));
 	};
 
 	/**

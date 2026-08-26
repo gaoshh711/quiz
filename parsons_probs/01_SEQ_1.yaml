@@ -1,5 +1,5 @@
 problem_name: FPP-SEQ-01
-include_debug_blocks: false
+blank_answers: ["1", ">", "current"]
 
 problem_description: |
   <p>完成 <code>longest_rise(nums)</code>，返回列表中最长的“严格连续上升”片段长度；空列表返回 <code>0</code>。</p>

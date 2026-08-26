@@ -1,7 +1,7 @@
 # Python Faded Parsons Problems
 
 This website presents two five-question Faded Parsons sets, records hidden
-line/blank mismatch counts in localStorage, and exports one JSON file per set.
+line/blank mismatch counts, elapsed time, and each answer in localStorage, and exports one JSON file per set.
 
 ## Running the website
 

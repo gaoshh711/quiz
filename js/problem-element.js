@@ -70,6 +70,7 @@ export class ProblemElement extends LitElement {
 	submission() {
 		return {
 			problem: this.name,
+			answer: this.parsonsWidget.answer(),
 			...this.parsonsWidget.grade(this.blankAnswers),
 		};
 	}

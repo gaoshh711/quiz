@@ -36,25 +36,29 @@ export async function initWidget() {
 		problem.questionNumber = index + 1;
 		wrapper.appendChild(problem);
 	});
+	const startedAt = new Date();
 
 	document.getElementById('complete-set').addEventListener('click', () => {
-		saveResult(setNumber, collectResult(setNumber));
+		saveResult(setNumber, collectResult(setNumber, startedAt));
 	});
 	document.getElementById('export-set').addEventListener('click', () => {
-		const result = collectResult(setNumber);
+		const result = collectResult(setNumber, startedAt);
 		saveResult(setNumber, result);
 		downloadResult(setNumber, result);
 	});
 }
 
-function collectResult(setNumber) {
+function collectResult(setNumber, startedAt) {
+	const completedAt = new Date();
 	const problems = Array.from(
 		document.querySelectorAll('problem-element'),
 		(problem) => problem.submission()
 	);
 	return {
 		set: Number(setNumber),
-		completed_at: new Date().toISOString(),
+		started_at: startedAt.toISOString(),
+		completed_at: completedAt.toISOString(),
+		elapsed_seconds: Math.round((completedAt - startedAt) / 1000),
 		totals: {
 			questions: problems.length,
 			incorrect_lines: problems.reduce(

@@ -173,10 +173,8 @@ ul.output {
     border-radius: 10px;
     background-color:#EFEFEF;
     border:1px solid lightgray;
-    padding:2px;
-    /* Keep difference of 10 to respect padding specified just above */
-    padding-left: 30px;
-    text-indent: -20px;
+    padding: 6px 12px;
+    text-indent: 0;
     margin-top: 5px;
     overflow: hidden;
     white-space: pre-wrap;
