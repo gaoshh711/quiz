@@ -4028,13 +4028,12 @@ async function initWidget() {
 	});
 	const startedAt = new Date();
 
-	document.getElementById('complete-set').addEventListener('click', () => {
-		saveResult(setNumber, collectResult(setNumber, startedAt));
-	});
-	document.getElementById('export-set').addEventListener('click', () => {
-		const result = collectResult(setNumber, startedAt);
-		saveResult(setNumber, result);
-		downloadResult(setNumber, result);
+	['complete-set', 'export-set'].forEach((id) => {
+		document.getElementById(id).addEventListener('click', () => {
+			const result = collectResult(setNumber, startedAt);
+			saveResult(setNumber, result);
+			downloadResult(setNumber, result);
+		});
 	});
 }
 
