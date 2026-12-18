@@ -34,21 +34,13 @@ scoring_points:
     answers: ["lo:hi"]
     distractors: ["lo:mid", "0:hi"]
 problem_description_en: |
-  <p>Implement <code>count_diff_threshold_pairs(nums, diff)</code> returning the number of index pairs <code>(i, j)</code> with <code>0 &lt;= i &lt; j &lt; len(nums)</code> such that <code>nums[i] - nums[j] &gt; diff</code>.</p>
-  <ul>
-  <li><code>nums</code> may contain negative, zero, or positive integers; <code>diff</code> may be any integer.</li>
-  <li>Use divide-and-conquer merge sort in <code>O(n log n)</code> time (count cross-midpoint pairs with a linear two-pointer sweep before standard ascending merge).</li>
-  </ul>
+  <p>Return the number of index pairs <code>(i, j)</code> (<code>0 &lt;= i &lt; j &lt; len(nums)</code>) with <code>nums[i] - nums[j] &gt; diff</code> in <code>O(n log n)</code> time.</p>
   <pre><code>&gt;&gt;&gt; count_diff_threshold_pairs([10, 4, 7, 2, 5], 3)
   4
   &gt;&gt;&gt; count_diff_threshold_pairs([3, 1, 2, 3, 0], 0)
   6</code></pre>
 problem_description_zh: |
-  <p>完成 <code>count_diff_threshold_pairs(nums, diff)</code>，返回满足 <code>0 &lt;= i &lt; j &lt; len(nums)</code> 且 <code>nums[i] - nums[j] &gt; diff</code> 的下标对 <code>(i, j)</code> 个数。</p>
-  <ul>
-  <li><code>nums</code> 可含负数、零或正数，<code>diff</code> 可为任意整数。</li>
-  <li>基于归并分治在 <code>O(n log n)</code> 时间内求解（先用线性双指针统计跨中点对，再执行标准升序归并）。</li>
-  </ul>
+  <p>以 <code>O(n log n)</code> 时间返回满足 <code>0 &lt;= i &lt; j &lt; len(nums)</code> 且 <code>nums[i] - nums[j] &gt; diff</code> 的下标对 <code>(i, j)</code> 个数。</p>
   <pre><code>&gt;&gt;&gt; count_diff_threshold_pairs([10, 4, 7, 2, 5], 3)
   4
   &gt;&gt;&gt; count_diff_threshold_pairs([3, 1, 2, 3, 0], 0)

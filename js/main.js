@@ -14,45 +14,33 @@ const FORMS = {
 const I18N = {
 	zh: {
 		htmlLang: 'zh-CN',
-		navBrand: '🧩 算法测评 · Faded Parsons',
-		backHome: '← 返回选卷',
+		navBrand: 'Faded Parsons',
+		backHome: '← 返回',
 		pageTitle: (form) => `算法测评 ${form} 卷 · Faded Parsons`,
 		formBadge: (form) => `FORM ${form}`,
-		formTitle: (form) => `算法测评 ${form} 卷（Form ${form}）`,
-		subtitle:
-			'4 道题 · 分治 / 贪心 / 动态规划 / 网络流 · 每题 9 个代码块 + 4 处填空',
-		participantLabel: '参与者编号',
-		participantPlaceholder: '如 P01（可选）',
-		hiddenNote: '核对结果不会显示在页面中',
+		formTitle: (form) => `${form} 卷`,
+		participantPlaceholder: '参与者编号',
 		completeBtn: '完成并导出',
-		exportBtn: '导出作答',
 		progress: (p) =>
-			`已拖入代码块 ${p.placedLines} / ${p.totalLines} · 已填写填空 ${p.filledBlanks} / ${p.totalBlanks}`,
+			`${p.placedLines}/${p.totalLines} 块 · ${p.filledBlanks}/${p.totalBlanks} 空`,
 		incompleteConfirm: (p) =>
-			`当前仍有未完成项（代码块 ${p.placedLines}/${p.totalLines}，填空 ${p.filledBlanks}/${p.totalBlanks}）。确定要现在导出吗？`,
-		exportedBanner: (filename) =>
-			`已保存并导出作答文件：${filename}。请将该 JSON 文件提交给研究人员。`,
+			`仍有未完成项（${p.placedLines}/${p.totalLines} 块，${p.filledBlanks}/${p.totalBlanks} 空），确认导出？`,
+		exportedBanner: (filename) => `已导出 ${filename}`,
 	},
 	en: {
 		htmlLang: 'en',
-		navBrand: '🧩 Algorithm Assessment · Faded Parsons',
-		backHome: '← Back to Forms',
-		pageTitle: (form) => `Algorithm Assessment Form ${form} · Faded Parsons`,
+		navBrand: 'Faded Parsons',
+		backHome: '← Back',
+		pageTitle: (form) => `Form ${form} · Faded Parsons`,
 		formBadge: (form) => `FORM ${form}`,
-		formTitle: (form) => `Algorithm Assessment — Form ${form}`,
-		subtitle:
-			'4 Questions · Divide & Conquer / Greedy / Dynamic Programming / Network Flow · 9 blocks + 4 blanks each',
-		participantLabel: 'Participant ID',
-		participantPlaceholder: 'e.g. P01 (optional)',
-		hiddenNote: 'Grading results are not shown on this page',
+		formTitle: (form) => `Form ${form}`,
+		participantPlaceholder: 'Participant ID',
 		completeBtn: 'Complete & Export',
-		exportBtn: 'Export JSON',
 		progress: (p) =>
-			`Blocks placed ${p.placedLines} / ${p.totalLines} · Blanks filled ${p.filledBlanks} / ${p.totalBlanks}`,
+			`${p.placedLines}/${p.totalLines} blocks · ${p.filledBlanks}/${p.totalBlanks} blanks`,
 		incompleteConfirm: (p) =>
-			`Some items are still incomplete (blocks ${p.placedLines}/${p.totalLines}, blanks ${p.filledBlanks}/${p.totalBlanks}). Export anyway?`,
-		exportedBanner: (filename) =>
-			`Submission saved and exported as ${filename}. Please submit this JSON file to the researcher.`,
+			`Incomplete items (${p.placedLines}/${p.totalLines} blocks, ${p.filledBlanks}/${p.totalBlanks} blanks). Export anyway?`,
+		exportedBanner: (filename) => `Exported ${filename}`,
 	},
 };
 
@@ -119,14 +107,9 @@ export async function initWidget() {
 		document.getElementById('nav-brand').href = `index.html?lang=${currentLang}`;
 		document.getElementById('set-number').textContent = t.formBadge(formCode);
 		document.getElementById('set-title').textContent = t.formTitle(formCode);
-		document.getElementById('set-subtitle').textContent = t.subtitle;
-		document.getElementById('participant-label').textContent =
-			t.participantLabel;
 		document.getElementById('participant-id').placeholder =
 			t.participantPlaceholder;
-		document.getElementById('hidden-grading-note').textContent = t.hiddenNote;
 		document.getElementById('complete-set').textContent = t.completeBtn;
-		document.getElementById('export-set').textContent = t.exportBtn;
 
 		document.querySelectorAll('.lang-btn').forEach((btn) => {
 			btn.classList.toggle('active', btn.dataset.lang === currentLang);
@@ -174,16 +157,14 @@ export async function initWidget() {
 	applyLanguage(currentLang);
 	const startedAt = new Date();
 
-	const handleExport = (requireConfirm) => {
+	document.getElementById('complete-set').addEventListener('click', () => {
 		const progress = updateProgress();
 		const t = I18N[currentLang];
 		const isIncomplete =
 			progress.placedLines < progress.totalLines ||
 			progress.filledBlanks < progress.totalBlanks;
-		if (requireConfirm && isIncomplete) {
-			if (!window.confirm(t.incompleteConfirm(progress))) {
-				return;
-			}
+		if (isIncomplete && !window.confirm(t.incompleteConfirm(progress))) {
+			return;
 		}
 		const participantId = sanitizeParticipantId(
 			document.getElementById('participant-id').value
@@ -202,14 +183,7 @@ export async function initWidget() {
 			banner.textContent = t.exportedBanner(filename);
 			banner.hidden = false;
 		}
-	};
-
-	document
-		.getElementById('complete-set')
-		.addEventListener('click', () => handleExport(true));
-	document
-		.getElementById('export-set')
-		.addEventListener('click', () => handleExport(false));
+	});
 }
 
 function sanitizeParticipantId(raw) {

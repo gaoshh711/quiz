@@ -34,21 +34,13 @@ scoring_points:
     answers: ["lo:hi"]
     distractors: ["lo:mid", "0:hi"]
 problem_description_en: |
-  <p>Implement <code>count_ratio_threshold_pairs(nums, factor)</code> returning the number of index pairs <code>(i, j)</code> with <code>0 &lt;= i &lt; j &lt; len(nums)</code> such that <code>nums[j] &gt;= factor * nums[i]</code>.</p>
-  <ul>
-  <li><code>factor</code> is a positive integer (<code>factor &gt;= 1</code>); <code>nums</code> may contain negative, zero, or positive integers.</li>
-  <li>Use divide-and-conquer merge sort in <code>O(n log n)</code> time (count cross-midpoint pairs with a linear two-pointer sweep before standard ascending merge).</li>
-  </ul>
+  <p>Return the number of index pairs <code>(i, j)</code> (<code>0 &lt;= i &lt; j &lt; len(nums)</code>) with <code>nums[j] &gt;= factor * nums[i]</code> (<code>factor &gt;= 1</code>) in <code>O(n log n)</code> time.</p>
   <pre><code>&gt;&gt;&gt; count_ratio_threshold_pairs([2, 5, 4, 1, 8], 2)
   5
   &gt;&gt;&gt; count_ratio_threshold_pairs([3, 1, 2, 3, 2], 1)
   6</code></pre>
 problem_description_zh: |
-  <p>完成 <code>count_ratio_threshold_pairs(nums, factor)</code>，返回满足 <code>0 &lt;= i &lt; j &lt; len(nums)</code> 且 <code>nums[j] &gt;= factor * nums[i]</code> 的下标对 <code>(i, j)</code> 个数。</p>
-  <ul>
-  <li><code>factor</code> 为正整数（<code>factor &gt;= 1</code>），<code>nums</code> 可含负数、零或正数。</li>
-  <li>基于归并分治在 <code>O(n log n)</code> 时间内求解（先用线性双指针统计跨中点对，再执行标准升序归并）。</li>
-  </ul>
+  <p>以 <code>O(n log n)</code> 时间返回满足 <code>0 &lt;= i &lt; j &lt; len(nums)</code> 且 <code>nums[j] &gt;= factor * nums[i]</code>（<code>factor &gt;= 1</code>）的下标对 <code>(i, j)</code> 个数。</p>
   <pre><code>&gt;&gt;&gt; count_ratio_threshold_pairs([2, 5, 4, 1, 8], 2)
   5
   &gt;&gt;&gt; count_ratio_threshold_pairs([3, 1, 2, 3, 2], 1)

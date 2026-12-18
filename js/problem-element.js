@@ -6,16 +6,12 @@ import {ref, createRef} from 'lit/directives/ref.js';
 
 const ZONE_LABELS = {
 	zh: {
-		trash: '从这里拖拽代码块（共 9 块）',
-		solution: '在此构建完整解答（注意上下顺序与缩进）',
-		questionPrefix: '第',
-		questionSuffix: '题',
+		trash: '待选代码块',
+		solution: '作答区',
 	},
 	en: {
-		trash: 'Drag code blocks from here (9 blocks)',
-		solution: 'Construct your solution here (order & indentation matter)',
-		questionPrefix: 'QUESTION ',
-		questionSuffix: '',
+		trash: 'Blocks',
+		solution: 'Solution',
 	},
 };
 
@@ -55,7 +51,6 @@ export class ProblemElement extends LitElement {
 
 	render() {
 		const isZh = this.lang !== 'en';
-		const labels = isZh ? ZONE_LABELS.zh : ZONE_LABELS.en;
 		const title = isZh
 			? this.problemNameZh || this.problemNameEn
 			: this.problemNameEn || this.problemNameZh;
@@ -65,39 +60,25 @@ export class ProblemElement extends LitElement {
 		const description = isZh
 			? this.descriptionZh || this.descriptionEn
 			: this.descriptionEn || this.descriptionZh;
-		const qLabel = isZh
-			? `${labels.questionPrefix} ${String(this.questionNumber).padStart(2, '0')} ${labels.questionSuffix}`
-			: `${labels.questionPrefix}${String(this.questionNumber).padStart(2, '0')}`;
 
 		return html`
 			<section class="question-heading">
-				<span>${qLabel}</span>
+				<span class="question-index"
+					>${String(this.questionNumber).padStart(2, '0')}</span
+				>
 				<span class="module-pill">${moduleLabel}</span>
 				<h2>${title}</h2>
 			</section>
-			<div class="row">
-				<div class="col-sm-12">
-					<div class="card">
-						<div class="card-body">${unsafeHTML(description)}</div>
-					</div>
-				</div>
+
+			<div class="card problem-desc-card">
+				<div class="card-body">${unsafeHTML(description)}</div>
 			</div>
 
-			<div class="row mt-4">
-				<div class="col-sm-12">
-					<div class="card">
-						<div class="card-body">
-							<div
-								${ref(this.starterRef)}
-								class="sortable-code starter"
-							></div>
-							<div
-								${ref(this.solutionRef)}
-								class="sortable-code solution"
-							></div>
-							<div style="clear:both"></div>
-						</div>
-					</div>
+			<div class="card workspace-card mt-3">
+				<div class="card-body">
+					<div ${ref(this.starterRef)} class="sortable-code starter"></div>
+					<div ${ref(this.solutionRef)} class="sortable-code solution"></div>
+					<div style="clear:both"></div>
 				</div>
 			</div>
 		`;

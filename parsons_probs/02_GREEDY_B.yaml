@@ -34,21 +34,13 @@ scoring_points:
     answers: ["-1"]
     distractors: ["0", "count"]
 problem_description_en: |
-  <p>Implement <code>min_sprinklers_to_cover(sprinklers, length)</code> where each sprinkler <code>[pos, radius]</code> waters the closed segment <code>[pos - radius, pos + radius]</code> (<code>radius &gt;= 0</code>).</p>
-  <ul>
-  <li>Return the minimum number of sprinklers needed so every point in <code>[0, length]</code> is watered.</li>
-  <li>Return <code>-1</code> if <code>[0, length]</code> cannot be completely covered.</li>
-  </ul>
+  <p>Each sprinkler <code>[pos, radius]</code> covers closed segment <code>[pos - radius, pos + radius]</code>. Return the minimum sprinklers to cover <code>[0, length]</code>, or <code>-1</code> if impossible.</p>
   <pre><code>&gt;&gt;&gt; min_sprinklers_to_cover([[0, 2], [4, 3], [8, 2], [5, 1]], 10)
   3
   &gt;&gt;&gt; min_sprinklers_to_cover([[1, 1], [6, 2], [9, 1]], 10)
   -1</code></pre>
 problem_description_zh: |
-  <p>完成 <code>min_sprinklers_to_cover(sprinklers, length)</code>，其中每个喷头 <code>[pos, radius]</code> 可灌溉闭区间 <code>[pos - radius, pos + radius]</code>（<code>radius &gt;= 0</code>）。</p>
-  <ul>
-  <li>返回使 <code>[0, length]</code> 处处被灌溉所需的最少喷头数。</li>
-  <li>若无法完全覆盖，返回 <code>-1</code>。</li>
-  </ul>
+  <p>每个喷头 <code>[pos, radius]</code> 覆盖闭区间 <code>[pos - radius, pos + radius]</code>，返回完全覆盖 <code>[0, length]</code> 所需的最少喷头数；不可覆盖返回 <code>-1</code>。</p>
   <pre><code>&gt;&gt;&gt; min_sprinklers_to_cover([[0, 2], [4, 3], [8, 2], [5, 1]], 10)
   3
   &gt;&gt;&gt; min_sprinklers_to_cover([[1, 1], [6, 2], [9, 1]], 10)

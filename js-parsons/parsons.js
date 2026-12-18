@@ -495,21 +495,31 @@
 		});
 		// Get current indents
 		var element = this.options.sortableId.querySelector('ul');
-		var backgroundColor = 'rgb(255, 255, 170)';
+		var backgroundColor = '#f8fafc';
+		var guideColor = '#cbd5e1';
+		var nextGuideColor = '#94a3b8';
 		var backgroundPosition = '';
 		for (var i = 1; i <= maxIndent + 1; i++) {
 			backgroundPosition += i * this.options.x_indent + 'px 0, ';
 		}
 
 		element.style.background =
-			'linear-gradient(#ee0, #ee0) no-repeat border-box, '
+			('linear-gradient(' +
+				guideColor +
+				', ' +
+				guideColor +
+				') no-repeat border-box, ')
 				.repeat(maxIndent)
 				.slice(0) +
-			'repeating-linear-gradient(0,#ee0,#ee0 10px,' +
+			'repeating-linear-gradient(0,' +
+			nextGuideColor +
+			',' +
+			nextGuideColor +
+			' 6px,' +
 			backgroundColor +
-			' 10px, ' +
+			' 6px, ' +
 			backgroundColor +
-			' 20px) no-repeat border-box';
+			' 12px) no-repeat border-box';
 		element.style.backgroundSize = '1px 100%, '
 			.repeat(maxIndent + 1)
 			.slice(0, -2);

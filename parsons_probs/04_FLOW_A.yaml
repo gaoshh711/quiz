@@ -34,19 +34,11 @@ scoring_points:
     answers: ["total_flow"]
     distractors: ["bottleneck", "total_nodes - total_flow"]
 problem_description_en: |
-  <p>Implement <code>multi_source_sink_max_flow(n, sources, sinks, edges)</code> using super-source/sink reduction and Edmonds-Karp BFS augmenting paths.</p>
-  <ul>
-  <li>Vertices are <code>0..n-1</code>; <code>sources</code> lists <code>[node, supply_cap]</code>; <code>sinks</code> lists <code>[node, demand_cap]</code>.</li>
-  <li><code>edges</code> lists directed links <code>[u, v, cap]</code> (parallel edges add together). Return the maximum total flow from <code>sources</code> to <code>sinks</code>.</li>
-  </ul>
+  <p>Nodes <code>0..n-1</code> with <code>sources=[[u, cap]]</code>, <code>sinks=[[v, cap]]</code>, and directed <code>edges=[[u, v, cap]]</code> (parallel capacities sum). Return the maximum total flow.</p>
   <pre><code>&gt;&gt;&gt; multi_source_sink_max_flow(4, [[0, 5], [1, 5]], [[2, 5], [3, 5]], [[0, 2, 5], [0, 3, 5], [1, 2, 5]])
   10</code></pre>
 problem_description_zh: |
-  <p>完成 <code>multi_source_sink_max_flow(n, sources, sinks, edges)</code>，采用超级源汇规约与 Edmonds-Karp BFS 增广路求解最大流。</p>
-  <ul>
-  <li>节点编号 <code>0..n-1</code>；<code>sources</code> 为 <code>[node, supply_cap]</code> 列表；<code>sinks</code> 为 <code>[node, demand_cap]</code> 列表。</li>
-  <li><code>edges</code> 为有向边 <code>[u, v, cap]</code> 列表（平行边容量累加）。返回从所有源点到所有汇点的最大总流量。</li>
-  </ul>
+  <p>节点 <code>0..n-1</code>，给定源点上限 <code>sources=[[u, cap]]</code>、汇点上限 <code>sinks=[[v, cap]]</code> 及有向边 <code>edges=[[u, v, cap]]</code>（平行边累加），返回最大总流量。</p>
   <pre><code>&gt;&gt;&gt; multi_source_sink_max_flow(4, [[0, 5], [1, 5]], [[2, 5], [3, 5]], [[0, 2, 5], [0, 3, 5], [1, 2, 5]])
   10</code></pre>
 code_lines: |

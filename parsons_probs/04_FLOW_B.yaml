@@ -34,19 +34,11 @@ scoring_points:
     answers: ["total_demand - total_flow"]
     distractors: ["total_flow", "total_flow - total_demand"]
 problem_description_en: |
-  <p>Implement <code>min_unmet_supply_demand(n, supplies, demands, links)</code> using super-source/sink reduction and Edmonds-Karp BFS augmenting paths.</p>
-  <ul>
-  <li>Vertices are <code>0..n-1</code>; <code>supplies</code> lists <code>[node, supply_amt]</code>; <code>demands</code> lists <code>[node, demand_req]</code>.</li>
-  <li><code>links</code> lists <strong>undirected bidirectional</strong> links <code>[u, v, cap]</code> (parallel links add together). Return the minimum total unmet demand <code>sum(demand_req) - max_delivered_flow</code>.</li>
-  </ul>
+  <p>Nodes <code>0..n-1</code> with <code>supplies=[[u, amt]]</code>, <code>demands=[[v, req]]</code>, and <strong>undirected</strong> <code>links=[[u, v, cap]]</code> (parallel capacities sum). Return <code>sum(req) - max_flow</code>.</p>
   <pre><code>&gt;&gt;&gt; min_unmet_supply_demand(4, [[0, 5], [1, 5]], [[2, 5], [3, 5]], [[0, 2, 5], [0, 3, 5], [1, 2, 5]])
   0</code></pre>
 problem_description_zh: |
-  <p>完成 <code>min_unmet_supply_demand(n, supplies, demands, links)</code>，采用超级源汇规约与 Edmonds-Karp BFS 增广路计算最小未满足需求。</p>
-  <ul>
-  <li>节点编号 <code>0..n-1</code>；<code>supplies</code> 为 <code>[node, supply_amt]</code> 列表；<code>demands</code> 为 <code>[node, demand_req]</code> 列表。</li>
-  <li><code>links</code> 为<strong>无向双向</strong>链路 <code>[u, v, cap]</code> 列表（平行链路容量累加）。返回 <code>sum(demand_req) - max_delivered_flow</code>。</li>
-  </ul>
+  <p>节点 <code>0..n-1</code>，给定供给 <code>supplies=[[u, amt]]</code>、需求 <code>demands=[[v, req]]</code> 及<strong>无向双向</strong>链路 <code>links=[[u, v, cap]]</code>（平行链路累加），返回最小未满足需求 <code>sum(req) - max_flow</code>。</p>
   <pre><code>&gt;&gt;&gt; min_unmet_supply_demand(4, [[0, 5], [1, 5]], [[2, 5], [3, 5]], [[0, 2, 5], [0, 3, 5], [1, 2, 5]])
   0</code></pre>
 code_lines: |

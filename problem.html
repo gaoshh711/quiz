@@ -3,17 +3,16 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Algorithm Assessment · Faded Parsons</title>
+    <title>算法测评 · Faded Parsons</title>
     <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
-    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.6.3/css/all.css" integrity="sha384-UHRtZLI+pbxtHCWp1t77Bi1L4ZtiqrqD80Kn4Z8NTSRyMA2Fd33n5dQ8lWUE00s/" crossorigin="anonymous">
     <link rel="stylesheet" href="js-parsons/parsons.css"/>
 </head>
 <body>
-    <nav class="navbar navbar-expand-md sticky-top navbar-dark bg-dark mb-4">
+    <nav class="navbar navbar-expand-md sticky-top navbar-dark">
         <div class="container d-flex justify-content-between align-items-center px-0">
-            <a class="navbar-brand" href="index.html" id="nav-brand">🧩 算法测评 · Faded Parsons</a>
+            <a class="navbar-brand" href="index.html" id="nav-brand">Faded Parsons</a>
             <div class="d-flex align-items-center">
-                <a class="nav-back-link mr-3" id="back-home" href="index.html">← 返回选卷</a>
+                <a class="nav-back-link mr-3" id="back-home" href="index.html">← 返回</a>
                 <div class="lang-switch" role="group" aria-label="Language switch">
                     <button type="button" class="lang-btn" data-lang="zh">中文</button>
                     <button type="button" class="lang-btn" data-lang="en">EN</button>
@@ -25,33 +24,26 @@
     <main class="container exam-shell">
         <header class="exam-header">
             <span id="set-number" class="set-number">FORM A</span>
-            <div>
-                <h1 id="set-title"></h1>
-                <p id="set-subtitle">4 道题 · 分治 / 贪心 / 动态规划 / 网络流 · 请完成所有代码块与填空</p>
-            </div>
+            <h1 id="set-title">A 卷</h1>
         </header>
+
         <div class="set-actions" aria-label="Assessment actions">
             <div class="set-actions-meta">
-                <label class="participant-field" for="participant-id">
-                    <span id="participant-label">参与者编号</span>
-                    <input
-                        id="participant-id"
-                        type="text"
-                        class="form-control form-control-sm"
-                        placeholder="如 P01（可选）"
-                        autocomplete="off"
-                    />
-                </label>
-                <div class="status-stack">
-                    <span id="progress-status" class="progress-pill">已拖入代码块 0 / 36 · 已填写填空 0 / 16</span>
-                    <span id="hidden-grading-note">核对结果不会显示在页面中</span>
-                </div>
+                <input
+                    id="participant-id"
+                    type="text"
+                    class="form-control form-control-sm participant-input"
+                    placeholder="参与者编号"
+                    aria-label="Participant ID"
+                    autocomplete="off"
+                />
+                <span id="progress-status" class="progress-pill">0/36 块 · 0/16 空</span>
             </div>
             <div class="set-actions-buttons">
-                <button id="complete-set" type="button" class="btn btn-primary">完成并导出</button>
-                <button id="export-set" type="button" class="btn btn-outline-dark ml-2">导出作答</button>
+                <button id="complete-set" type="button" class="btn btn-primary btn-sm">完成并导出</button>
             </div>
         </div>
+
         <div id="export-banner" class="export-banner" role="status" aria-live="polite" hidden></div>
         <div id="problem-wrapper"></div>
     </main>

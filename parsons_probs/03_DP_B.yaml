@@ -34,21 +34,13 @@ scoring_points:
     answers: ["<", "<="]
     distractors: [">", "=="]
 problem_description_en: |
-  <p>Implement <code>exact_target_min_cost(target_score, modules)</code> where each module is <code>[score, cost]</code> (positive integers).</p>
-  <ul>
-  <li>Each module may be chosen <strong>at most once</strong>.</li>
-  <li>Return the minimum total cost whose total score equals <strong>exactly</strong> <code>target_score</code> (<code>0</code> when <code>target_score == 0</code>), or <code>-1</code> if impossible.</li>
-  </ul>
+  <p>Each module <code>[score, cost]</code> may be chosen at most once. Return the minimum cost with total score <strong>exactly</strong> equal to <code>target_score</code>, or <code>-1</code> if impossible.</p>
   <pre><code>&gt;&gt;&gt; exact_target_min_cost(10, [[4, 40], [5, 25], [6, 30], [5, 35]])
   60
   &gt;&gt;&gt; exact_target_min_cost(7, [[2, 10], [4, 20], [6, 30]])
   -1</code></pre>
 problem_description_zh: |
-  <p>完成 <code>exact_target_min_cost(target_score, modules)</code>，其中每个模块为 <code>[score, cost]</code>（正整数）。</p>
-  <ul>
-  <li>每个模块<strong>至多选取一次</strong>。</li>
-  <li>返回总分<strong>恰好等于</strong> <code>target_score</code> 时的最小总成本（<code>target_score == 0</code> 返回 <code>0</code>）；若无法恰好达到则返回 <code>-1</code>。</li>
-  </ul>
+  <p>每个模块 <code>[score, cost]</code> 至多选一次，返回总分<strong>恰好等于</strong> <code>target_score</code> 时的最小总成本；不可达返回 <code>-1</code>。</p>
   <pre><code>&gt;&gt;&gt; exact_target_min_cost(10, [[4, 40], [5, 25], [6, 30], [5, 35]])
   60
   &gt;&gt;&gt; exact_target_min_cost(7, [[2, 10], [4, 20], [6, 30]])
