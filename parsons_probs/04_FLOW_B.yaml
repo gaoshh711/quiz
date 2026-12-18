@@ -34,12 +34,20 @@ scoring_points:
     answers: ["total_demand - total_flow"]
     distractors: ["total_flow", "total_flow - total_demand"]
 problem_description_en: |
-  <p>Nodes <code>0..n-1</code> with <code>supplies=[[u, amt]]</code>, <code>demands=[[v, req]]</code>, and <strong>undirected</strong> <code>links=[[u, v, cap]]</code> (parallel capacities sum). Return <code>sum(req) - max_flow</code>.</p>
-  <pre><code>&gt;&gt;&gt; min_unmet_supply_demand(4, [[0, 5], [1, 5]], [[2, 5], [3, 5]], [[0, 2, 5], [0, 3, 5], [1, 2, 5]])
+  <p>An emergency logistics network connects warehouses (<code>supplies</code>) and shelters (<code>demands</code>) via <strong>bidirectional</strong> roads (<code>links</code>), each with a maximum total throughput capacity in either direction. Compute the <strong>minimum total unmet shelter demand</strong>.</p>
+  <p>Implement <code>min_unmet_supply_demand(n, supplies, demands, links)</code> where:</p>
+  <ul><li>Vertices are <code>0..n-1</code>.</li><li><code>supplies</code> is a list of <code>[node, supply_amt]</code>; <code>demands</code> is a list of <code>[node, demand_req]</code>.</li><li><code>links</code> is a list of <strong>undirected</strong> bidirectional links <code>[u, v, cap]</code> (parallel links add together).</li><li>Return <code>sum(demand_req) - max_delivered_flow</code> (the minimum unmet demand; <code>0</code> if all demand is met).</li></ul>
+  <pre><code>&gt;&gt;&gt; min_unmet_supply_demand(6, [[0, 8], [1, 6]], [[4, 7], [5, 7]], [[0, 2, 6], [0, 3, 4], [1, 2, 5], [2, 4, 6], [2, 3, 3], [3, 4, 3], [3, 5, 6]])
+  1
+  &gt;&gt;&gt; min_unmet_supply_demand(4, [[0, 5], [1, 5]], [[2, 5], [3, 5]], [[0, 2, 5], [0, 3, 5], [1, 2, 5]])
   0</code></pre>
 problem_description_zh: |
-  <p>节点 <code>0..n-1</code>，给定供给 <code>supplies=[[u, amt]]</code>、需求 <code>demands=[[v, req]]</code> 及<strong>无向双向</strong>链路 <code>links=[[u, v, cap]]</code>（平行链路累加），返回最小未满足需求 <code>sum(req) - max_flow</code>。</p>
-  <pre><code>&gt;&gt;&gt; min_unmet_supply_demand(4, [[0, 5], [1, 5]], [[2, 5], [3, 5]], [[0, 2, 5], [0, 3, 5], [1, 2, 5]])
+  <p>应急物资调度网络通过<strong>双向</strong>道路（<code>links</code>）连接多个仓库（<code>supplies</code>）与多个安置点（<code>demands</code>），每条双向道路的总通车容量有限。请计算<strong>最小未满足总需求</strong>。</p>
+  <p>实现函数 <code>min_unmet_supply_demand(n, supplies, demands, links)</code>：</p>
+  <ul><li>节点编号 <code>0..n-1</code>。</li><li><code>supplies</code> 为 <code>[node, supply_amt]</code> 列表；<code>demands</code> 为 <code>[node, demand_req]</code> 列表。</li><li><code>links</code> 为<strong>无向双向</strong>链路 <code>[u, v, cap]</code> 列表（平行链路容量累加）。</li><li>返回 <code>sum(demand_req) - max_delivered_flow</code>（全部满足则返回 <code>0</code>）。</li></ul>
+  <pre><code>&gt;&gt;&gt; min_unmet_supply_demand(6, [[0, 8], [1, 6]], [[4, 7], [5, 7]], [[0, 2, 6], [0, 3, 4], [1, 2, 5], [2, 4, 6], [2, 3, 3], [3, 4, 3], [3, 5, 6]])
+  1
+  &gt;&gt;&gt; min_unmet_supply_demand(4, [[0, 5], [1, 5]], [[2, 5], [3, 5]], [[0, 2, 5], [0, 3, 5], [1, 2, 5]])
   0</code></pre>
 code_lines: |
   def min_unmet_supply_demand(n, supplies, demands, links):\n    from collections import deque\n    total_demand = sum(req for _, req in demands if req > 0)\n    if n <= 0 or total_demand == 0:\n        return 0\n    if not supplies:\n        return total_demand

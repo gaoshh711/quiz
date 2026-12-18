@@ -34,13 +34,17 @@ scoring_points:
     answers: ["lo:hi"]
     distractors: ["lo:mid", "0:hi"]
 problem_description_en: |
-  <p>Return the number of index pairs <code>(i, j)</code> (<code>0 &lt;= i &lt; j &lt; len(nums)</code>) with <code>nums[i] - nums[j] &gt; diff</code> in <code>O(n log n)</code> time.</p>
+  <p>A signal-drop detector flags every pair of readings <code>(i, j)</code> (<code>i &lt; j</code>) where the later reading drops by strictly more than a tolerance <code>diff</code> below the earlier reading.</p>
+  <p>Implement <code>count_diff_threshold_pairs(nums, diff)</code> returning the number of index pairs <code>(i, j)</code> such that <code>0 &lt;= i &lt; j &lt; len(nums)</code> and <code>nums[i] - nums[j] &gt; diff</code>.</p>
+  <ul><li><code>nums</code> may contain positive, zero, or negative integers; <code>diff</code> may be any integer.</li><li>Solve in <code>O(n log n)</code> time using divide-and-conquer merge sort.</li></ul>
   <pre><code>&gt;&gt;&gt; count_diff_threshold_pairs([10, 4, 7, 2, 5], 3)
   4
   &gt;&gt;&gt; count_diff_threshold_pairs([3, 1, 2, 3, 0], 0)
   6</code></pre>
 problem_description_zh: |
-  <p>以 <code>O(n log n)</code> 时间返回满足 <code>0 &lt;= i &lt; j &lt; len(nums)</code> 且 <code>nums[i] - nums[j] &gt; diff</code> 的下标对 <code>(i, j)</code> 个数。</p>
+  <p>信号跌落检测器需要统计所有监测对 <code>(i, j)</code>（<code>i &lt; j</code>），使得后续读数比先前读数严格下降超过阈值 <code>diff</code>。</p>
+  <p>实现函数 <code>count_diff_threshold_pairs(nums, diff)</code>，返回满足 <code>0 &lt;= i &lt; j &lt; len(nums)</code> 且 <code>nums[i] - nums[j] &gt; diff</code> 的下标对 <code>(i, j)</code> 个数。</p>
+  <ul><li><code>nums</code> 可含正数、零或负数，<code>diff</code> 可为任意整数。</li><li>要求基于归并分治实现 <code>O(n log n)</code> 时间复杂度。</li></ul>
   <pre><code>&gt;&gt;&gt; count_diff_threshold_pairs([10, 4, 7, 2, 5], 3)
   4
   &gt;&gt;&gt; count_diff_threshold_pairs([3, 1, 2, 3, 0], 0)

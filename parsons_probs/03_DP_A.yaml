@@ -34,13 +34,17 @@ scoring_points:
     answers: [">", ">="]
     distractors: ["<", "=="]
 problem_description_en: |
-  <p>Each item <code>[weight, value]</code> may be chosen at most once. Return the maximum value with total weight <strong>exactly</strong> equal to <code>capacity</code>, or <code>-1</code> if impossible.</p>
+  <p>A precision cargo container requires its payload weight to equal <strong>exactly</strong> <code>capacity</code> for balance. Each candidate crate <code>[weight, value]</code> may be loaded at most once.</p>
+  <p>Implement <code>exact_capacity_max_value(capacity, items)</code> where each item is <code>[weight, value]</code> (positive integers).</p>
+  <ul><li>Each item may be chosen <strong>at most once</strong>.</li><li>Return the maximum total value such that total weight equals <strong>exactly</strong> <code>capacity</code> (<code>0</code> when <code>capacity == 0</code>).</li><li>Return <code>-1</code> if no subset sums to <code>capacity</code>.</li></ul>
   <pre><code>&gt;&gt;&gt; exact_capacity_max_value(10, [[4, 40], [5, 50], [6, 30], [5, 35]])
   85
   &gt;&gt;&gt; exact_capacity_max_value(7, [[2, 10], [4, 20], [6, 30]])
   -1</code></pre>
 problem_description_zh: |
-  <p>每件物品 <code>[weight, value]</code> 至多选一次，返回总重量<strong>恰好等于</strong> <code>capacity</code> 时的最大总价值；不可达返回 <code>-1</code>。</p>
+  <p>一台精密配重货舱要求装载的总重量<strong>恰好等于</strong> <code>capacity</code> 以维持平衡。每个候选货箱 <code>[weight, value]</code> 至多装载一次。</p>
+  <p>实现函数 <code>exact_capacity_max_value(capacity, items)</code>，其中每件物品为 <code>[weight, value]</code>（正整数）。</p>
+  <ul><li>每件物品<strong>至多选取一次</strong>。</li><li>返回总重量<strong>恰好等于</strong> <code>capacity</code> 时的最大总价值（<code>capacity == 0</code> 返回 <code>0</code>）。</li><li>若无法恰好装满，返回 <code>-1</code>。</li></ul>
   <pre><code>&gt;&gt;&gt; exact_capacity_max_value(10, [[4, 40], [5, 50], [6, 30], [5, 35]])
   85
   &gt;&gt;&gt; exact_capacity_max_value(7, [[2, 10], [4, 20], [6, 30]])

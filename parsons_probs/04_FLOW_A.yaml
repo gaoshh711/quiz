@@ -34,12 +34,20 @@ scoring_points:
     answers: ["total_flow"]
     distractors: ["bottleneck", "total_nodes - total_flow"]
 problem_description_en: |
-  <p>Nodes <code>0..n-1</code> with <code>sources=[[u, cap]]</code>, <code>sinks=[[v, cap]]</code>, and directed <code>edges=[[u, v, cap]]</code> (parallel capacities sum). Return the maximum total flow.</p>
-  <pre><code>&gt;&gt;&gt; multi_source_sink_max_flow(4, [[0, 5], [1, 5]], [[2, 5], [3, 5]], [[0, 2, 5], [0, 3, 5], [1, 2, 5]])
+  <p>A regional power grid has multiple generators (<code>sources</code>) with generation caps and multiple substations (<code>sinks</code>) with intake caps, connected by directed transmission lines with finite capacities.</p>
+  <p>Implement <code>multi_source_sink_max_flow(n, sources, sinks, edges)</code> where:</p>
+  <ul><li>Vertices are <code>0..n-1</code>.</li><li><code>sources</code> is a list of <code>[node, supply_cap]</code>; <code>sinks</code> is a list of <code>[node, demand_cap]</code>.</li><li><code>edges</code> is a list of directed links <code>[u, v, cap]</code> (parallel edges add together).</li><li>Return the maximum total flow that can be transmitted from <code>sources</code> to <code>sinks</code>.</li></ul>
+  <pre><code>&gt;&gt;&gt; multi_source_sink_max_flow(6, [[0, 8], [1, 6]], [[4, 7], [5, 7]], [[0, 2, 6], [0, 3, 4], [1, 2, 5], [2, 4, 6], [2, 3, 3], [3, 4, 3], [3, 5, 6]])
+  13
+  &gt;&gt;&gt; multi_source_sink_max_flow(4, [[0, 5], [1, 5]], [[2, 5], [3, 5]], [[0, 2, 5], [0, 3, 5], [1, 2, 5]])
   10</code></pre>
 problem_description_zh: |
-  <p>节点 <code>0..n-1</code>，给定源点上限 <code>sources=[[u, cap]]</code>、汇点上限 <code>sinks=[[v, cap]]</code> 及有向边 <code>edges=[[u, v, cap]]</code>（平行边累加），返回最大总流量。</p>
-  <pre><code>&gt;&gt;&gt; multi_source_sink_max_flow(4, [[0, 5], [1, 5]], [[2, 5], [3, 5]], [[0, 2, 5], [0, 3, 5], [1, 2, 5]])
+  <p>区域电网包含多个带发电上限的发电厂（<code>sources</code>）与多个带接入上限的变电站（<code>sinks</code>），它们之间通过有向限容输电线相连。</p>
+  <p>实现函数 <code>multi_source_sink_max_flow(n, sources, sinks, edges)</code>：</p>
+  <ul><li>节点编号 <code>0..n-1</code>。</li><li><code>sources</code> 为 <code>[node, supply_cap]</code> 列表；<code>sinks</code> 为 <code>[node, demand_cap]</code> 列表。</li><li><code>edges</code> 为有向输电线 <code>[u, v, cap]</code> 列表（同向平行边容量累加）。</li><li>返回可从所有源点输送到所有汇点的最大总流量。</li></ul>
+  <pre><code>&gt;&gt;&gt; multi_source_sink_max_flow(6, [[0, 8], [1, 6]], [[4, 7], [5, 7]], [[0, 2, 6], [0, 3, 4], [1, 2, 5], [2, 4, 6], [2, 3, 3], [3, 4, 3], [3, 5, 6]])
+  13
+  &gt;&gt;&gt; multi_source_sink_max_flow(4, [[0, 5], [1, 5]], [[2, 5], [3, 5]], [[0, 2, 5], [0, 3, 5], [1, 2, 5]])
   10</code></pre>
 code_lines: |
   def multi_source_sink_max_flow(n, sources, sinks, edges):\n    from collections import deque\n    if n <= 0 or not sources or not sinks:\n        return 0

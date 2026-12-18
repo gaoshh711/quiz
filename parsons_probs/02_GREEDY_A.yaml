@@ -34,13 +34,17 @@ scoring_points:
     answers: ["-1"]
     distractors: ["0", "count"]
 problem_description_en: |
-  <p>Given closed intervals <code>[start, end]</code>, return the minimum number needed to cover <code>[target_start, target_end]</code>, or <code>-1</code> if impossible.</p>
+  <p>A security corridor spanning <code>[target_start, target_end]</code> must be fully monitored by activating as few sensor coverage intervals as possible.</p>
+  <p>Implement <code>min_intervals_to_cover(intervals, target_start, target_end)</code> where each interval is <code>[start, end]</code> (<code>start &lt;= end</code>).</p>
+  <ul><li>Return the minimum number of intervals whose union contains every real number in <code>[target_start, target_end]</code>.</li><li>Return <code>-1</code> if full coverage is impossible.</li></ul>
   <pre><code>&gt;&gt;&gt; min_intervals_to_cover([[0, 2], [4, 6], [8, 10], [1, 9], [1, 5], [5, 9]], 0, 10)
   3
   &gt;&gt;&gt; min_intervals_to_cover([[0, 3], [4, 8], [6, 10]], 0, 10)
   -1</code></pre>
 problem_description_zh: |
-  <p>给定若干闭区间 <code>[start, end]</code>，返回完全覆盖 <code>[target_start, target_end]</code> 所需的最少区间数；不可覆盖返回 <code>-1</code>。</p>
+  <p>一条跨越 <code>[target_start, target_end]</code> 的安防走廊需要通过开启尽量少的传感器覆盖区间实现无缝监控。</p>
+  <p>实现函数 <code>min_intervals_to_cover(intervals, target_start, target_end)</code>，其中每个区间为闭区间 <code>[start, end]</code>（<code>start &lt;= end</code>）。</p>
+  <ul><li>返回并集能覆盖 <code>[target_start, target_end]</code> 内每一点的最少区间数。</li><li>若无法完全覆盖，返回 <code>-1</code>。</li></ul>
   <pre><code>&gt;&gt;&gt; min_intervals_to_cover([[0, 2], [4, 6], [8, 10], [1, 9], [1, 5], [5, 9]], 0, 10)
   3
   &gt;&gt;&gt; min_intervals_to_cover([[0, 3], [4, 8], [6, 10]], 0, 10)
