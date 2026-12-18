@@ -15,6 +15,59 @@ body {
 .navbar {
     background: var(--ink) !important;
 }
+.navbar-brand {
+    font-weight: 600;
+}
+.nav-back-link {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.9rem;
+    text-decoration: none;
+}
+.nav-back-link:hover {
+    color: #ffffff;
+    text-decoration: none;
+}
+.lang-switch {
+    display: inline-flex;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 6px;
+    overflow: hidden;
+}
+.lang-btn {
+    background: transparent;
+    border: 0;
+    color: rgba(255, 255, 255, 0.8);
+    cursor: pointer;
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 0.3rem 0.7rem;
+    transition: background 120ms ease, color 120ms ease;
+}
+.lang-btn:hover {
+    color: #ffffff;
+}
+.lang-btn.active {
+    background: var(--accent);
+    color: #ffffff;
+}
+.guide-box {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    padding: 1.5rem 1.75rem;
+}
+.guide-box h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+}
+.guide-box ul {
+    color: var(--muted);
+    margin-bottom: 0;
+    padding-left: 1.25rem;
+}
+.guide-box li + li {
+    margin-top: 0.4rem;
+}
 .landing-shell {
     max-width: 960px;
     padding-top: 7vh;
@@ -97,15 +150,65 @@ body {
     background: rgba(255, 255, 255, 0.96);
     border: 1px solid var(--rule);
     display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
     justify-content: space-between;
-    padding: 0.8rem 1rem;
+    padding: 0.85rem 1.1rem;
     position: sticky;
-    top: 72px;
+    top: 56px;
     z-index: 20;
+}
+.set-actions-meta {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+.participant-field {
+    align-items: center;
+    display: inline-flex;
+    gap: 0.5rem;
+    margin: 0;
+}
+.participant-field span {
+    color: var(--ink);
+    font-size: 0.85rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+.participant-field input {
+    width: 145px;
+}
+.status-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+}
+.progress-pill {
+    color: var(--accent) !important;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.82rem !important;
+    font-weight: 600;
 }
 .set-actions span {
     color: var(--muted);
+    font-size: 0.85rem;
+}
+.export-banner {
+    background: #eef2ff;
+    border: 1px solid #c7d2fe;
+    color: var(--ink);
     font-size: 0.9rem;
+    margin-top: 1rem;
+    padding: 0.75rem 1rem;
+}
+.module-pill {
+    background: #eef2ff;
+    color: var(--accent);
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
 }
 problem-element {
     display: block;

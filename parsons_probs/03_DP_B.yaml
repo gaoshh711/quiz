@@ -1,0 +1,66 @@
+problem_id: dp-test-b-exact-target-min-cost
+problem_code: M3-B
+form: B
+module_en: "Dynamic Programming"
+module_zh: "动态规划"
+problem_name: "Exact-Target 0-1 Knapsack (Min Cost)"
+problem_name_en: "Exact-Target 0-1 Knapsack (Min Cost)"
+problem_name_zh: "恰好达到目标分的 0-1 最小成本"
+line_weight: 1
+blank_answers: ["pos_inf", "-1", "s - score", "<"]
+scoring_points:
+  - id: B1
+    weight: 4
+    label_en: "Exact-target unreachable sentinel initialization"
+    label_zh: "精确目标分约束下的不可达哨兵初始化"
+    answers: ["pos_inf", "10**18"]
+    distractors: ["0", "-1"]
+  - id: B2
+    weight: 4
+    label_en: "Reverse score loop step enforcing 0-1 single use"
+    label_zh: "防止重复选取的 0-1 背包倒序遍历步长"
+    answers: ["-1"]
+    distractors: ["1", "-score"]
+  - id: B3
+    weight: 4
+    label_en: "Predecessor score state index in transition"
+    label_zh: "状态转移前驱学分下标"
+    answers: ["s - score"]
+    distractors: ["s - 1", "s + score"]
+  - id: B4
+    weight: 4
+    label_en: "Minimization update operator"
+    label_zh: "最小化目标的状态更新比较符"
+    answers: ["<", "<="]
+    distractors: [">", "=="]
+problem_description_en: |
+  <p>Implement <code>exact_target_min_cost(target_score, modules)</code> where each module is <code>[score, cost]</code> (positive integers).</p>
+  <ul>
+  <li>Each module may be chosen <strong>at most once</strong>.</li>
+  <li>Return the minimum total cost whose total score equals <strong>exactly</strong> <code>target_score</code> (<code>0</code> when <code>target_score == 0</code>), or <code>-1</code> if impossible.</li>
+  </ul>
+  <pre><code>&gt;&gt;&gt; exact_target_min_cost(10, [[4, 40], [5, 25], [6, 30], [5, 35]])
+  60
+  &gt;&gt;&gt; exact_target_min_cost(7, [[2, 10], [4, 20], [6, 30]])
+  -1</code></pre>
+problem_description_zh: |
+  <p>完成 <code>exact_target_min_cost(target_score, modules)</code>，其中每个模块为 <code>[score, cost]</code>（正整数）。</p>
+  <ul>
+  <li>每个模块<strong>至多选取一次</strong>。</li>
+  <li>返回总分<strong>恰好等于</strong> <code>target_score</code> 时的最小总成本（<code>target_score == 0</code> 返回 <code>0</code>）；若无法恰好达到则返回 <code>-1</code>。</li>
+  </ul>
+  <pre><code>&gt;&gt;&gt; exact_target_min_cost(10, [[4, 40], [5, 25], [6, 30], [5, 35]])
+  60
+  &gt;&gt;&gt; exact_target_min_cost(7, [[2, 10], [4, 20], [6, 30]])
+  -1</code></pre>
+code_lines: |
+  def exact_target_min_cost(target_score, modules):\n    if target_score < 0:\n        return -1
+      pos_inf = 10**18\n    dp = [!BLANK] * (target_score + 1)\n    dp[0] = 0
+      for score, cost in modules:\n        if score > target_score:\n            continue
+          for s in range(target_score, score - 1, !BLANK):
+              if dp[s - score] != pos_inf:
+                  cand = dp[!BLANK] + cost
+                  if cand !BLANK dp[s]:
+                      dp[s] = cand
+      return -1 if dp[target_score] == pos_inf else dp[target_score]
+test_fn: exact_target_min_cost

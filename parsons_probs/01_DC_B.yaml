@@ -1,0 +1,66 @@
+problem_id: dc-test-b-ratio-threshold-pairs
+problem_code: M1-B
+form: B
+module_en: "Divide & Conquer"
+module_zh: "分治算法"
+problem_name: "Ratio-Threshold Growth Pairs"
+problem_name_en: "Ratio-Threshold Growth Pairs"
+problem_name_zh: "倍数阈值增长对计数"
+line_weight: 1
+blank_answers: ["mid", "arr[j] < factor * arr[i]", "hi - j", "lo:hi"]
+scoring_points:
+  - id: B1
+    weight: 4
+    label_en: "Initialize right-half sweep pointer at mid"
+    label_zh: "初始化右半区双指针起点 mid"
+    answers: ["mid"]
+    distractors: ["lo", "mid + 1"]
+  - id: B2
+    weight: 4
+    label_en: "Skip non-qualifying right-half elements under ratio threshold"
+    label_zh: "跳过不满足倍数阈值的右半区元素判定"
+    answers: ["arr[j] < factor * arr[i]", "arr[j] < arr[i] * factor", "factor * arr[i] > arr[j]", "arr[i] * factor > arr[j]"]
+    distractors: ["arr[j] <= factor * arr[i]", "arr[j] >= factor * arr[i]"]
+  - id: B3
+    weight: 4
+    label_en: "Accumulate qualifying right-suffix pair count"
+    label_zh: "累计右半区剩余后缀的有效跨中点对数"
+    answers: ["hi - j"]
+    distractors: ["j - mid", "hi - mid"]
+  - id: B4
+    weight: 4
+    label_en: "Write sorted merged subarray back to slice lo:hi"
+    label_zh: "将归并有序结果写回原数组区间 lo:hi"
+    answers: ["lo:hi"]
+    distractors: ["lo:mid", "0:hi"]
+problem_description_en: |
+  <p>Implement <code>count_ratio_threshold_pairs(nums, factor)</code> returning the number of index pairs <code>(i, j)</code> with <code>0 &lt;= i &lt; j &lt; len(nums)</code> such that <code>nums[j] &gt;= factor * nums[i]</code>.</p>
+  <ul>
+  <li><code>factor</code> is a positive integer (<code>factor &gt;= 1</code>); <code>nums</code> may contain negative, zero, or positive integers.</li>
+  <li>Use divide-and-conquer merge sort in <code>O(n log n)</code> time (count cross-midpoint pairs with a linear two-pointer sweep before standard ascending merge).</li>
+  </ul>
+  <pre><code>&gt;&gt;&gt; count_ratio_threshold_pairs([2, 5, 4, 1, 8], 2)
+  5
+  &gt;&gt;&gt; count_ratio_threshold_pairs([3, 1, 2, 3, 2], 1)
+  6</code></pre>
+problem_description_zh: |
+  <p>完成 <code>count_ratio_threshold_pairs(nums, factor)</code>，返回满足 <code>0 &lt;= i &lt; j &lt; len(nums)</code> 且 <code>nums[j] &gt;= factor * nums[i]</code> 的下标对 <code>(i, j)</code> 个数。</p>
+  <ul>
+  <li><code>factor</code> 为正整数（<code>factor &gt;= 1</code>），<code>nums</code> 可含负数、零或正数。</li>
+  <li>基于归并分治在 <code>O(n log n)</code> 时间内求解（先用线性双指针统计跨中点对，再执行标准升序归并）。</li>
+  </ul>
+  <pre><code>&gt;&gt;&gt; count_ratio_threshold_pairs([2, 5, 4, 1, 8], 2)
+  5
+  &gt;&gt;&gt; count_ratio_threshold_pairs([3, 1, 2, 3, 2], 1)
+  6</code></pre>
+code_lines: |
+  def count_ratio_threshold_pairs(nums, factor):\n    arr = list(nums)
+      def sort_count(lo, hi):\n        if hi - lo <= 1:\n            return 0
+          mid = (lo + hi) // 2\n        total = sort_count(lo, mid) + sort_count(mid, hi)
+          j = !BLANK
+          for i in range(lo, mid):\n            while j < hi and !BLANK:\n                j += 1
+              total += !BLANK
+          merged, i, j = [], lo, mid\n        while i < mid and j < hi:\n            if arr[i] <= arr[j]:\n                merged.append(arr[i]); i += 1\n            else:\n                merged.append(arr[j]); j += 1
+          merged.extend(arr[i:mid])\n        merged.extend(arr[j:hi])\n        arr[!BLANK] = merged\n        return total
+      return sort_count(0, len(arr))
+test_fn: count_ratio_threshold_pairs

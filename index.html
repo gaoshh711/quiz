@@ -1,35 +1,150 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-CN">
 <head>
     <meta charset="utf-8">
-    <title>Faded Parsons Problems</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Algorithm Assessment · Faded Parsons</title>
     <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
     <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.6.3/css/all.css" integrity="sha384-UHRtZLI+pbxtHCWp1t77Bi1L4ZtiqrqD80Kn4Z8NTSRyMA2Fd33n5dQ8lWUE00s/" crossorigin="anonymous">
     <link rel="stylesheet" href="js-parsons/parsons.css"/>
 </head>
 <body>
     <nav class="navbar navbar-expand-md sticky-top navbar-dark bg-dark mb-4">
-        <div class="navbar-brand">🧩 Faded Parsons Problems</div>
+        <div class="container d-flex justify-content-between align-items-center px-0">
+            <a class="navbar-brand" href="index.html" id="nav-brand">🧩 Faded Parsons Assessment</a>
+            <div class="lang-switch" role="group" aria-label="Language switch">
+                <button type="button" class="lang-btn" data-lang="zh">中文</button>
+                <button type="button" class="lang-btn" data-lang="en">EN</button>
+            </div>
+        </div>
     </nav>
 
     <main class="container landing-shell">
-		<p class="landing-kicker">Faded Parsons · Python</p>
-		<h1>选择一套编程答题卷</h1>
-		<p class="landing-intro">每套包含 5 道题，覆盖序列、搜索、图、动态规划与递归结构。</p>
-		<div class="paper-grid">
-			<a class="paper-card" href="problem.html?set=1">
-				<span>SET 01</span>
-				<h2>第一套卷</h2>
-				<p>各知识点的第一题</p>
-				<strong>开始答题 →</strong>
-			</a>
-			<a class="paper-card" href="problem.html?set=2">
-				<span>SET 02</span>
-				<h2>第二套卷</h2>
-				<p>各知识点的第二题</p>
-				<strong>开始答题 →</strong>
-			</a>
-		</div>
+        <p class="landing-kicker" id="landing-kicker">FADED PARSONS · PYTHON · FORM A / FORM B</p>
+        <h1 id="landing-title">选择算法测评试卷</h1>
+        <p class="landing-intro" id="landing-intro">每套试卷包含 4 道同构中难度算法题，覆盖分治、贪心、动态规划与网络流四个模块。请按照实验安排进入指定卷别作答。</p>
+
+        <div class="paper-grid">
+            <a class="paper-card" id="card-form-a" href="problem.html?form=A&lang=zh">
+                <span id="card-a-badge">FORM A · 4 QUESTIONS</span>
+                <h2 id="card-a-title">A 卷</h2>
+                <p id="card-a-desc">分治 · 贪心 · 动态规划 · 网络流（平行卷 A，每题 9 代码块 + 4 填空）</p>
+                <strong id="card-a-cta">开始作答 →</strong>
+            </a>
+            <a class="paper-card" id="card-form-b" href="problem.html?form=B&lang=zh">
+                <span id="card-b-badge">FORM B · 4 QUESTIONS</span>
+                <h2 id="card-b-title">B 卷</h2>
+                <p id="card-b-desc">分治 · 贪心 · 动态规划 · 网络流（平行卷 B，每题 9 代码块 + 4 填空）</p>
+                <strong id="card-b-cta">开始作答 →</strong>
+            </a>
+        </div>
+
+        <section class="guide-box mt-4">
+            <h3 id="guide-title">作答说明</h3>
+            <ul id="guide-list">
+                <li>每道题需将左侧全部 9 个代码块拖入右侧作答区，并调整正确的上下顺序与 Python 缩进层级。</li>
+                <li>请在代码块内的 4 处输入框中填入恰当的 Python 表达式或运算符。</li>
+                <li>作答过程中页面不会展示对错或得分；完成后请点击“完成并导出”下载 JSON 作答文件并提交给研究人员。</li>
+            </ul>
+        </section>
     </main>
+
+    <script>
+        (function () {
+            const I18N = {
+                zh: {
+                    htmlLang: 'zh-CN',
+                    pageTitle: '算法测评 · Faded Parsons',
+                    navBrand: '🧩 算法测评 · Faded Parsons',
+                    kicker: 'FADED PARSONS · PYTHON · FORM A / FORM B',
+                    title: '选择算法测评试卷',
+                    intro: '每套试卷包含 4 道同构中难度算法题，覆盖分治、贪心、动态规划与网络流四个模块。请按照实验安排进入指定卷别作答。',
+                    aBadge: 'FORM A · 4 题',
+                    aTitle: 'A 卷（Form A）',
+                    aDesc: '分治 · 贪心 · 动态规划 · 网络流（平行卷 A，每题 9 个代码块 + 4 处填空）',
+                    aCta: '进入 A 卷 →',
+                    bBadge: 'FORM B · 4 题',
+                    bTitle: 'B 卷（Form B）',
+                    bDesc: '分治 · 贪心 · 动态规划 · 网络流（平行卷 B，每题 9 个代码块 + 4 处填空）',
+                    bCta: '进入 B 卷 →',
+                    guideTitle: '作答说明',
+                    guideItems: [
+                        '每道题需将左侧全部 9 个代码块拖入右侧作答区，并调整正确的上下顺序与 Python 缩进层级。',
+                        '请在代码块内的 4 处输入框中填入恰当的 Python 表达式或运算符。',
+                        '作答过程中页面不会展示对错或得分；完成后请点击“完成并导出”下载 JSON 作答文件并提交给研究人员。',
+                    ],
+                },
+                en: {
+                    htmlLang: 'en',
+                    pageTitle: 'Algorithm Assessment · Faded Parsons',
+                    navBrand: '🧩 Algorithm Assessment · Faded Parsons',
+                    kicker: 'FADED PARSONS · PYTHON · FORM A / FORM B',
+                    title: 'Select an Algorithm Assessment Form',
+                    intro: 'Each form contains 4 structurally isomorphic intermediate problems covering Divide & Conquer, Greedy Algorithms, Dynamic Programming, and Network Flow. Please enter your assigned form.',
+                    aBadge: 'FORM A · 4 QUESTIONS',
+                    aTitle: 'Form A',
+                    aDesc: 'Divide & Conquer · Greedy · Dynamic Programming · Network Flow (9 blocks + 4 blanks per problem)',
+                    aCta: 'Start Form A →',
+                    bBadge: 'FORM B · 4 QUESTIONS',
+                    bTitle: 'Form B',
+                    bDesc: 'Divide & Conquer · Greedy · Dynamic Programming · Network Flow (9 blocks + 4 blanks per problem)',
+                    bCta: 'Start Form B →',
+                    guideTitle: 'Instructions',
+                    guideItems: [
+                        'For each problem, drag all 9 code blocks from the left tray into the right workspace with the correct line order and Python indentation.',
+                        'Fill in all 4 blank inputs inside the code blocks with valid Python expressions or operators.',
+                        'Grading feedback is hidden during the assessment. When finished, click "Complete & Export" to download your JSON submission file.',
+                    ],
+                },
+            };
+
+            function getInitialLang() {
+                const urlLang = new URLSearchParams(window.location.search).get('lang');
+                if (urlLang === 'en' || urlLang === 'zh') return urlLang;
+                try {
+                    const saved = localStorage.getItem('quiz-lang');
+                    if (saved === 'en' || saved === 'zh') return saved;
+                } catch (e) {}
+                return 'zh';
+            }
+
+            function applyLang(lang) {
+                const t = I18N[lang] || I18N.zh;
+                document.documentElement.lang = t.htmlLang;
+                document.title = t.pageTitle;
+                document.getElementById('nav-brand').textContent = t.navBrand;
+                document.getElementById('landing-kicker').textContent = t.kicker;
+                document.getElementById('landing-title').textContent = t.title;
+                document.getElementById('landing-intro').textContent = t.intro;
+                document.getElementById('card-a-badge').textContent = t.aBadge;
+                document.getElementById('card-a-title').textContent = t.aTitle;
+                document.getElementById('card-a-desc').textContent = t.aDesc;
+                document.getElementById('card-a-cta').textContent = t.aCta;
+                document.getElementById('card-b-badge').textContent = t.bBadge;
+                document.getElementById('card-b-title').textContent = t.bTitle;
+                document.getElementById('card-b-desc').textContent = t.bDesc;
+                document.getElementById('card-b-cta').textContent = t.bCta;
+                document.getElementById('guide-title').textContent = t.guideTitle;
+                document.getElementById('guide-list').innerHTML = t.guideItems
+                    .map((item) => '<li>' + item + '</li>')
+                    .join('');
+                document.getElementById('card-form-a').href = 'problem.html?form=A&lang=' + lang;
+                document.getElementById('card-form-b').href = 'problem.html?form=B&lang=' + lang;
+
+                document.querySelectorAll('.lang-btn').forEach((btn) => {
+                    btn.classList.toggle('active', btn.dataset.lang === lang);
+                });
+                try {
+                    localStorage.setItem('quiz-lang', lang);
+                } catch (e) {}
+            }
+
+            document.querySelectorAll('.lang-btn').forEach((btn) => {
+                btn.addEventListener('click', () => applyLang(btn.dataset.lang));
+            });
+
+            applyLang(getInitialLang());
+        })();
+    </script>
 </body>
 </html>

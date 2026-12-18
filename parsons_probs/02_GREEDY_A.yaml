@@ -1,0 +1,66 @@
+problem_id: greedy-test-a-interval-range-cover
+problem_code: M2-A
+form: A
+module_en: "Greedy Algorithms"
+module_zh: "贪心算法"
+problem_name: "Minimum Intervals to Cover Target Range"
+problem_name_en: "Minimum Intervals to Cover Target Range"
+problem_name_zh: "覆盖目标区间的最少线段数"
+line_weight: 1
+blank_answers: ["x[0]", "<=", "ordered[idx][1]", "-1"]
+scoring_points:
+  - id: B1
+    weight: 4
+    label_en: "Primary greedy sort key by start endpoint"
+    label_zh: "按左端点升序排序的贪心主关键字"
+    answers: ["x[0]"]
+    distractors: ["x[1]", "-x[0]"]
+  - id: B2
+    weight: 4
+    label_en: "Closed-interval continuity check against current frontier"
+    label_zh: "闭区间候选衔接条件（允许端点相接）"
+    answers: ["<="]
+    distractors: ["<", ">="]
+  - id: B3
+    weight: 4
+    label_en: "Greedy farthest right-endpoint selection"
+    label_zh: "在候选区间中贪心维护最远右界"
+    answers: ["ordered[idx][1]"]
+    distractors: ["ordered[idx][0]", "ordered[idx][1] - ordered[idx][0]"]
+  - id: B4
+    weight: 4
+    label_en: "Return failure sentinel on unreachable coverage gap"
+    label_zh: "覆盖断层无法推进时返回不可达标记"
+    answers: ["-1"]
+    distractors: ["0", "count"]
+problem_description_en: |
+  <p>Implement <code>min_intervals_to_cover(intervals, target_start, target_end)</code> where each interval is a closed segment <code>[start, end]</code> (<code>start &lt;= end</code>).</p>
+  <ul>
+  <li>Return the minimum number of intervals whose union covers every real point in <code>[target_start, target_end]</code>.</li>
+  <li>Return <code>-1</code> if full coverage is impossible.</li>
+  </ul>
+  <pre><code>&gt;&gt;&gt; min_intervals_to_cover([[0, 2], [4, 6], [8, 10], [1, 9], [1, 5], [5, 9]], 0, 10)
+  3
+  &gt;&gt;&gt; min_intervals_to_cover([[0, 3], [4, 8], [6, 10]], 0, 10)
+  -1</code></pre>
+problem_description_zh: |
+  <p>完成 <code>min_intervals_to_cover(intervals, target_start, target_end)</code>，其中每个区间为闭区间 <code>[start, end]</code>（<code>start &lt;= end</code>）。</p>
+  <ul>
+  <li>返回并集能完全覆盖 <code>[target_start, target_end]</code> 内每一点的最少区间数。</li>
+  <li>若无法完全覆盖，返回 <code>-1</code>。</li>
+  </ul>
+  <pre><code>&gt;&gt;&gt; min_intervals_to_cover([[0, 2], [4, 6], [8, 10], [1, 9], [1, 5], [5, 9]], 0, 10)
+  3
+  &gt;&gt;&gt; min_intervals_to_cover([[0, 3], [4, 8], [6, 10]], 0, 10)
+  -1</code></pre>
+code_lines: |
+  def min_intervals_to_cover(intervals, target_start, target_end):\n    if target_start > target_end:\n        return 0\n    if target_start == target_end:\n        return 1 if any(s <= target_start <= e for s, e in intervals) else -1
+      ordered = sorted(intervals, key=lambda x: (!BLANK, -x[1]))
+      cur_reach, idx, count = target_start, 0, 0\n    n = len(ordered)
+      while cur_reach < target_end:\n        best_reach = cur_reach
+          while idx < n and ordered[idx][0] !BLANK cur_reach:
+              best_reach = max(best_reach, !BLANK)\n            idx += 1
+          if best_reach == cur_reach:\n            return !BLANK
+          count += 1\n        cur_reach = best_reach
+      return count
+test_fn: min_intervals_to_cover

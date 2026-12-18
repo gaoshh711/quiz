@@ -1,0 +1,66 @@
+problem_id: greedy-test-b-sprinkler-garden-cover
+problem_code: M2-B
+form: B
+module_en: "Greedy Algorithms"
+module_zh: "贪心算法"
+problem_name: "Minimum Sprinklers to Water Garden"
+problem_name_en: "Minimum Sprinklers to Water Garden"
+problem_name_zh: "灌溉花园的最少喷头数"
+line_weight: 1
+blank_answers: ["x[0]", "<=", "intervals[idx][1]", "-1"]
+scoring_points:
+  - id: B1
+    weight: 4
+    label_en: "Primary greedy sort key by left coverage endpoint"
+    label_zh: "按覆盖左端点升序排序的贪心主关键字"
+    answers: ["x[0]"]
+    distractors: ["x[1]", "-x[0]"]
+  - id: B2
+    weight: 4
+    label_en: "Closed-interval continuity check against current frontier"
+    label_zh: "闭区间候选衔接条件（允许端点相接）"
+    answers: ["<="]
+    distractors: ["<", ">="]
+  - id: B3
+    weight: 4
+    label_en: "Greedy farthest right-coverage selection"
+    label_zh: "在候选喷头中贪心维护最远右界"
+    answers: ["intervals[idx][1]"]
+    distractors: ["intervals[idx][0]", "intervals[idx][1] - intervals[idx][0]"]
+  - id: B4
+    weight: 4
+    label_en: "Return failure sentinel on unreachable coverage gap"
+    label_zh: "覆盖断层无法推进时返回不可达标记"
+    answers: ["-1"]
+    distractors: ["0", "count"]
+problem_description_en: |
+  <p>Implement <code>min_sprinklers_to_cover(sprinklers, length)</code> where each sprinkler <code>[pos, radius]</code> waters the closed segment <code>[pos - radius, pos + radius]</code> (<code>radius &gt;= 0</code>).</p>
+  <ul>
+  <li>Return the minimum number of sprinklers needed so every point in <code>[0, length]</code> is watered.</li>
+  <li>Return <code>-1</code> if <code>[0, length]</code> cannot be completely covered.</li>
+  </ul>
+  <pre><code>&gt;&gt;&gt; min_sprinklers_to_cover([[0, 2], [4, 3], [8, 2], [5, 1]], 10)
+  3
+  &gt;&gt;&gt; min_sprinklers_to_cover([[1, 1], [6, 2], [9, 1]], 10)
+  -1</code></pre>
+problem_description_zh: |
+  <p>完成 <code>min_sprinklers_to_cover(sprinklers, length)</code>，其中每个喷头 <code>[pos, radius]</code> 可灌溉闭区间 <code>[pos - radius, pos + radius]</code>（<code>radius &gt;= 0</code>）。</p>
+  <ul>
+  <li>返回使 <code>[0, length]</code> 处处被灌溉所需的最少喷头数。</li>
+  <li>若无法完全覆盖，返回 <code>-1</code>。</li>
+  </ul>
+  <pre><code>&gt;&gt;&gt; min_sprinklers_to_cover([[0, 2], [4, 3], [8, 2], [5, 1]], 10)
+  3
+  &gt;&gt;&gt; min_sprinklers_to_cover([[1, 1], [6, 2], [9, 1]], 10)
+  -1</code></pre>
+code_lines: |
+  def min_sprinklers_to_cover(sprinklers, length):\n    if length <= 0:\n        return 1 if any(p - r <= 0 <= p + r for p, r in sprinklers) else -1
+      intervals = sorted([(p - r, p + r) for p, r in sprinklers], key=lambda x: (!BLANK, -x[1]))
+      cur_reach, idx, count = 0, 0, 0\n    n = len(intervals)
+      while cur_reach < length:\n        best_reach = cur_reach
+          while idx < n and intervals[idx][0] !BLANK cur_reach:
+              best_reach = max(best_reach, !BLANK)\n            idx += 1
+          if best_reach == cur_reach:\n            return !BLANK
+          count += 1\n        cur_reach = best_reach
+      return count
+test_fn: min_sprinklers_to_cover

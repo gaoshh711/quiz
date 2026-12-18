@@ -187,13 +187,71 @@
 		});
 	};
 
-	ParsonsWidget.prototype.grade = function (blankAnswers) {
+	var normalizeBlankExpression = function (value) {
+		return String(value || '')
+			.trim()
+			.replace(/\s+/g, ' ')
+			.replace(/\s*([+\-*/%<>=!:,[\]()])\s*/g, '$1');
+	};
+
+	ParsonsWidget.prototype.setLabels = function (trashLabel, solutionLabel) {
+		this.options.trash_label = trashLabel;
+		this.options.solution_label = solutionLabel;
+		if (this.options.trashId) {
+			var trashP = this.options.trashId.querySelector('p.parsons-zone-label');
+			if (trashP) {
+				trashP.textContent = trashLabel;
+			}
+		}
+		if (this.options.sortableId) {
+			var solP = this.options.sortableId.querySelector('p.parsons-zone-label');
+			if (solP) {
+				solP.textContent = solutionLabel;
+			}
+		}
+	};
+
+	ParsonsWidget.prototype.progress = function () {
+		var placedLines = this.getModifiedCode(
+			this.options.sortableId.querySelector('ul')
+		).length;
+		var totalBlanks = 0;
+		var filledBlanks = 0;
+		this.model_solution.forEach(function (expected) {
+			var el = document.getElementById(expected.id);
+			if (!el) return;
+			el.querySelectorAll('input').forEach(function (input) {
+				totalBlanks++;
+				if (input.value.trim().length > 0) {
+					filledBlanks++;
+				}
+			});
+		});
+		return {
+			placed_lines: placedLines,
+			total_lines: this.model_solution.length,
+			filled_blanks: filledBlanks,
+			total_blanks: totalBlanks,
+		};
+	};
+
+	ParsonsWidget.prototype.grade = function (scoringSpec, lineWeight) {
+		const weightPerLine = typeof lineWeight === 'number' ? lineWeight : 1;
 		const lines = this.getModifiedCode(
 			this.options.sortableId.querySelector('ul')
 		);
+		const isStructured =
+			Array.isArray(scoringSpec) &&
+			scoringSpec.length > 0 &&
+			typeof scoringSpec[0] === 'object' &&
+			scoringSpec[0] !== null;
+
 		let incorrectLines = 0;
 		let incorrectBlanks = 0;
+		let blankScore = 0;
+		let maxBlankScore = 0;
 		let blankIndex = 0;
+		const blankDetails = [];
 
 		this.model_solution.forEach((expected, index) => {
 			const actual = lines[index];
@@ -209,18 +267,82 @@
 				.getElementById(expected.id)
 				.querySelectorAll('input')
 				.forEach((input) => {
-					if (input.value.trim() !== blankAnswers[blankIndex]) {
-						incorrectBlanks++;
+					const rawValue = input.value;
+					const normUser = normalizeBlankExpression(rawValue);
+					if (isStructured) {
+						const point = scoringSpec[blankIndex] || {
+							id: 'B' + (blankIndex + 1),
+							weight: 4,
+							label_en: '',
+							label_zh: '',
+							answers: [],
+						};
+						const accepted = Array.isArray(point.answers)
+							? point.answers
+							: [String(point.answers || '')];
+						const isCorrect =
+							normUser.length > 0 &&
+							accepted.some(
+								(ans) => normalizeBlankExpression(ans) === normUser
+							);
+						const ptWeight =
+							typeof point.weight === 'number' ? point.weight : 4;
+						maxBlankScore += ptWeight;
+						if (isCorrect) {
+							blankScore += ptWeight;
+						} else {
+							incorrectBlanks++;
+						}
+						blankDetails.push({
+							id: point.id,
+							label_en: point.label_en,
+							label_zh: point.label_zh,
+							weight: ptWeight,
+							user_value: rawValue.trim(),
+							accepted_answers: accepted,
+							correct: isCorrect,
+							earned: isCorrect ? ptWeight : 0,
+						});
+					} else {
+						const expectedAns = scoringSpec[blankIndex];
+						const isCorrect =
+							normUser.length > 0 &&
+							normUser === normalizeBlankExpression(expectedAns);
+						maxBlankScore += 1;
+						if (isCorrect) {
+							blankScore += 1;
+						} else {
+							incorrectBlanks++;
+						}
 					}
 					blankIndex++;
 				});
 		});
 
+		const totalLines = this.model_solution.length;
+		const correctLines = totalLines - incorrectLines;
+		const totalBlanks = Array.isArray(scoringSpec) ? scoringSpec.length : 0;
+		const correctBlanks = totalBlanks - incorrectBlanks;
+		const lineScore = correctLines * weightPerLine;
+		const maxLineScore = totalLines * weightPerLine;
+		const score = lineScore + blankScore;
+		const maxScore = maxLineScore + maxBlankScore;
+
 		return {
-			total_lines: this.model_solution.length,
-			total_blanks: blankAnswers.length,
+			score: score,
+			max_score: maxScore,
+			accuracy: maxScore > 0 ? Number((score / maxScore).toFixed(4)) : 0,
+			total_lines: totalLines,
+			correct_lines: correctLines,
 			incorrect_lines: incorrectLines,
+			line_score: lineScore,
+			max_line_score: maxLineScore,
+			total_blanks: totalBlanks,
+			correct_blanks: correctBlanks,
 			incorrect_blanks: incorrectBlanks,
+			blank_score: blankScore,
+			max_blank_score: maxBlankScore,
+			blank_details: blankDetails,
 		};
 	};
 
@@ -411,13 +533,13 @@
 			}
 			codeline.code = codeline.code.replace(/!BLANK/, function () {
 				return (
-					"<input type='text' class='text-box' value=\"" +
+					"<input type='text' class='text-box' autocomplete='off' spellcheck='false' value=\"" +
 					replaceText +
 					'" ' +
-					"style = 'width: " +
-					(replaceText.length + 3) * 8 +
-					"px'" +
-					"onkeypress=\"this.style.width = ((this.value.length + 3) * 8) + 'px';\"'/>"
+					"style='width: " +
+					Math.max(80, (replaceText.length + 4) * 8) +
+					"px' " +
+					"oninput=\"this.style.width = Math.max(80, (this.value.length + 4) * 8) + 'px';\" />"
 				);
 			});
 		}
@@ -439,12 +561,14 @@
 		if (this.options.trashId) {
 			html =
 				(this.options.trash_label
-					? '<p>' + this.options.trash_label + '</p>'
+					? '<p class="parsons-zone-label">' + this.options.trash_label + '</p>'
 					: '') + this.codeLinesToHTML(trashIDs);
 			this.options.trashId.innerHTML = html;
 			html =
 				(this.options.solution_label
-					? '<p>' + this.options.solution_label + '</p>'
+					? '<p class="parsons-zone-label">' +
+						this.options.solution_label +
+						'</p>'
 					: '') + this.codeLinesToHTML(solutionIDs);
 			this.options.sortableId.innerHTML = html;
 		} else {

@@ -1,0 +1,62 @@
+problem_id: flow-test-a-multi-source-sink-flow
+problem_code: M4-A
+form: A
+module_en: "Network Flow"
+module_zh: "网络流"
+problem_name: "Multi-Source Multi-Sink Directed Max-Flow"
+problem_name_en: "Multi-Source Multi-Sink Directed Max-Flow"
+problem_name_zh: "多源多汇有向管网最大输运量"
+line_weight: 1
+blank_answers: ["+=", ">", "+=", "total_flow"]
+scoring_points:
+  - id: B1
+    weight: 4
+    label_en: "Accumulate parallel directed edge capacities"
+    label_zh: "有向平行边容量累加（防止覆盖）"
+    answers: ["+="]
+    distractors: ["=", "-="]
+  - id: B2
+    weight: 4
+    label_en: "Positive residual capacity check in augmenting BFS"
+    label_zh: "残量网络 BFS 正容量可通行判定"
+    answers: [">"]
+    distractors: [">=", "=="]
+  - id: B3
+    weight: 4
+    label_en: "Reverse residual edge update for flow rerouting"
+    label_zh: "反向残量边退流增广更新"
+    answers: ["+="]
+    distractors: ["-=", "="]
+  - id: B4
+    weight: 4
+    label_en: "Return total maximum delivered flow"
+    label_zh: "返回网络最大总输运量"
+    answers: ["total_flow"]
+    distractors: ["bottleneck", "total_nodes - total_flow"]
+problem_description_en: |
+  <p>Implement <code>multi_source_sink_max_flow(n, sources, sinks, edges)</code> using super-source/sink reduction and Edmonds-Karp BFS augmenting paths.</p>
+  <ul>
+  <li>Vertices are <code>0..n-1</code>; <code>sources</code> lists <code>[node, supply_cap]</code>; <code>sinks</code> lists <code>[node, demand_cap]</code>.</li>
+  <li><code>edges</code> lists directed links <code>[u, v, cap]</code> (parallel edges add together). Return the maximum total flow from <code>sources</code> to <code>sinks</code>.</li>
+  </ul>
+  <pre><code>&gt;&gt;&gt; multi_source_sink_max_flow(4, [[0, 5], [1, 5]], [[2, 5], [3, 5]], [[0, 2, 5], [0, 3, 5], [1, 2, 5]])
+  10</code></pre>
+problem_description_zh: |
+  <p>完成 <code>multi_source_sink_max_flow(n, sources, sinks, edges)</code>，采用超级源汇规约与 Edmonds-Karp BFS 增广路求解最大流。</p>
+  <ul>
+  <li>节点编号 <code>0..n-1</code>；<code>sources</code> 为 <code>[node, supply_cap]</code> 列表；<code>sinks</code> 为 <code>[node, demand_cap]</code> 列表。</li>
+  <li><code>edges</code> 为有向边 <code>[u, v, cap]</code> 列表（平行边容量累加）。返回从所有源点到所有汇点的最大总流量。</li>
+  </ul>
+  <pre><code>&gt;&gt;&gt; multi_source_sink_max_flow(4, [[0, 5], [1, 5]], [[2, 5], [3, 5]], [[0, 2, 5], [0, 3, 5], [1, 2, 5]])
+  10</code></pre>
+code_lines: |
+  def multi_source_sink_max_flow(n, sources, sinks, edges):\n    from collections import deque\n    if n <= 0 or not sources or not sinks:\n        return 0
+      src, sink, total_nodes = n, n + 1, n + 2\n    cap = [[0] * total_nodes for _ in range(total_nodes)]\n    for u, supply in sources:\n        if supply > 0: cap[src][u] += supply\n    for v, demand in sinks:\n        if demand > 0: cap[v][sink] += demand
+      for u, v, w in edges:\n        if w > 0:\n            cap[u][v] !BLANK w
+      total_flow = 0\n    while True:\n        parent = [-1] * total_nodes\n        parent[src] = src\n        q = deque([src])
+          while q and parent[sink] == -1:\n            u = q.popleft()\n            for v in range(total_nodes):\n                if parent[v] == -1 and cap[u][v] !BLANK 0:\n                    parent[v] = u\n                    q.append(v)
+          if parent[sink] == -1:\n            break
+          bottleneck, v = 10**18, sink\n        while v != src:\n            u = parent[v]\n            bottleneck = min(bottleneck, cap[u][v])\n            v = u
+          v = sink\n        while v != src:\n            u = parent[v]\n            cap[u][v] -= bottleneck\n            cap[v][u] !BLANK bottleneck\n            v = u\n        total_flow += bottleneck
+      return !BLANK
+test_fn: multi_source_sink_max_flow

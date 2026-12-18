@@ -1,0 +1,66 @@
+problem_id: dp-test-a-exact-capacity-max-value
+problem_code: M3-A
+form: A
+module_en: "Dynamic Programming"
+module_zh: "动态规划"
+problem_name: "Exact-Capacity 0-1 Knapsack (Max Value)"
+problem_name_en: "Exact-Capacity 0-1 Knapsack (Max Value)"
+problem_name_zh: "恰好装满容量的 0-1 背包最大价值"
+line_weight: 1
+blank_answers: ["neg_inf", "-1", "c - weight", ">"]
+scoring_points:
+  - id: B1
+    weight: 4
+    label_en: "Exact-capacity unreachable sentinel initialization"
+    label_zh: "精确装满约束下的不可达哨兵初始化"
+    answers: ["neg_inf", "-10**18"]
+    distractors: ["0", "-1"]
+  - id: B2
+    weight: 4
+    label_en: "Reverse capacity loop step enforcing 0-1 single use"
+    label_zh: "防止重复选取的 0-1 背包倒序遍历步长"
+    answers: ["-1"]
+    distractors: ["1", "-weight"]
+  - id: B3
+    weight: 4
+    label_en: "Predecessor capacity state index in transition"
+    label_zh: "状态转移前驱容量下标"
+    answers: ["c - weight"]
+    distractors: ["c - 1", "c + weight"]
+  - id: B4
+    weight: 4
+    label_en: "Maximization update operator"
+    label_zh: "最大化目标的状态更新比较符"
+    answers: [">", ">="]
+    distractors: ["<", "=="]
+problem_description_en: |
+  <p>Implement <code>exact_capacity_max_value(capacity, items)</code> where each item is <code>[weight, value]</code> (positive integers).</p>
+  <ul>
+  <li>Each item may be chosen <strong>at most once</strong>.</li>
+  <li>Return the maximum total value whose total weight equals <strong>exactly</strong> <code>capacity</code> (<code>0</code> when <code>capacity == 0</code>), or <code>-1</code> if impossible.</li>
+  </ul>
+  <pre><code>&gt;&gt;&gt; exact_capacity_max_value(10, [[4, 40], [5, 50], [6, 30], [5, 35]])
+  85
+  &gt;&gt;&gt; exact_capacity_max_value(7, [[2, 10], [4, 20], [6, 30]])
+  -1</code></pre>
+problem_description_zh: |
+  <p>完成 <code>exact_capacity_max_value(capacity, items)</code>，其中每件物品为 <code>[weight, value]</code>（正整数）。</p>
+  <ul>
+  <li>每件物品<strong>至多选取一次</strong>。</li>
+  <li>返回总重量<strong>恰好等于</strong> <code>capacity</code> 时的最大总价值（<code>capacity == 0</code> 返回 <code>0</code>）；若无法恰好装满则返回 <code>-1</code>。</li>
+  </ul>
+  <pre><code>&gt;&gt;&gt; exact_capacity_max_value(10, [[4, 40], [5, 50], [6, 30], [5, 35]])
+  85
+  &gt;&gt;&gt; exact_capacity_max_value(7, [[2, 10], [4, 20], [6, 30]])
+  -1</code></pre>
+code_lines: |
+  def exact_capacity_max_value(capacity, items):\n    if capacity < 0:\n        return -1
+      neg_inf = -10**18\n    dp = [!BLANK] * (capacity + 1)\n    dp[0] = 0
+      for weight, value in items:\n        if weight > capacity:\n            continue
+          for c in range(capacity, weight - 1, !BLANK):
+              if dp[c - weight] != neg_inf:
+                  cand = dp[!BLANK] + value
+                  if cand !BLANK dp[c]:
+                      dp[c] = cand
+      return -1 if dp[capacity] == neg_inf else dp[capacity]
+test_fn: exact_capacity_max_value

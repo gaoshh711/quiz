@@ -1,0 +1,62 @@
+problem_id: flow-test-b-supply-shortfall-min
+problem_code: M4-B
+form: B
+module_en: "Network Flow"
+module_zh: "网络流"
+problem_name: "Minimum Unmet Demand in a Bidirectional Supply Network"
+problem_name_en: "Minimum Unmet Demand in a Bidirectional Supply Network"
+problem_name_zh: "多源多汇双向网络最小未满足需求"
+line_weight: 1
+blank_answers: ["+=", ">", "+=", "total_demand - total_flow"]
+scoring_points:
+  - id: B1
+    weight: 4
+    label_en: "Accumulate reverse direction of bidirectional parallel links"
+    label_zh: "无向双向平行链路反向容量累加"
+    answers: ["+="]
+    distractors: ["=", "-="]
+  - id: B2
+    weight: 4
+    label_en: "Positive residual capacity check in augmenting BFS"
+    label_zh: "残量网络 BFS 正容量可通行判定"
+    answers: [">"]
+    distractors: [">=", "=="]
+  - id: B3
+    weight: 4
+    label_en: "Reverse residual edge update for flow rerouting"
+    label_zh: "反向残量边退流增广更新"
+    answers: ["+="]
+    distractors: ["-=", "="]
+  - id: B4
+    weight: 4
+    label_en: "Compute minimum unmet demand as total demand minus max flow"
+    label_zh: "规约返回最小未满足需求（总需求减最大流）"
+    answers: ["total_demand - total_flow"]
+    distractors: ["total_flow", "total_flow - total_demand"]
+problem_description_en: |
+  <p>Implement <code>min_unmet_supply_demand(n, supplies, demands, links)</code> using super-source/sink reduction and Edmonds-Karp BFS augmenting paths.</p>
+  <ul>
+  <li>Vertices are <code>0..n-1</code>; <code>supplies</code> lists <code>[node, supply_amt]</code>; <code>demands</code> lists <code>[node, demand_req]</code>.</li>
+  <li><code>links</code> lists <strong>undirected bidirectional</strong> links <code>[u, v, cap]</code> (parallel links add together). Return the minimum total unmet demand <code>sum(demand_req) - max_delivered_flow</code>.</li>
+  </ul>
+  <pre><code>&gt;&gt;&gt; min_unmet_supply_demand(4, [[0, 5], [1, 5]], [[2, 5], [3, 5]], [[0, 2, 5], [0, 3, 5], [1, 2, 5]])
+  0</code></pre>
+problem_description_zh: |
+  <p>完成 <code>min_unmet_supply_demand(n, supplies, demands, links)</code>，采用超级源汇规约与 Edmonds-Karp BFS 增广路计算最小未满足需求。</p>
+  <ul>
+  <li>节点编号 <code>0..n-1</code>；<code>supplies</code> 为 <code>[node, supply_amt]</code> 列表；<code>demands</code> 为 <code>[node, demand_req]</code> 列表。</li>
+  <li><code>links</code> 为<strong>无向双向</strong>链路 <code>[u, v, cap]</code> 列表（平行链路容量累加）。返回 <code>sum(demand_req) - max_delivered_flow</code>。</li>
+  </ul>
+  <pre><code>&gt;&gt;&gt; min_unmet_supply_demand(4, [[0, 5], [1, 5]], [[2, 5], [3, 5]], [[0, 2, 5], [0, 3, 5], [1, 2, 5]])
+  0</code></pre>
+code_lines: |
+  def min_unmet_supply_demand(n, supplies, demands, links):\n    from collections import deque\n    total_demand = sum(req for _, req in demands if req > 0)\n    if n <= 0 or total_demand == 0:\n        return 0\n    if not supplies:\n        return total_demand
+      src, sink, total_nodes = n, n + 1, n + 2\n    cap = [[0] * total_nodes for _ in range(total_nodes)]\n    for u, amt in supplies:\n        if amt > 0: cap[src][u] += amt\n    for v, req in demands:\n        if req > 0: cap[v][sink] += req
+      for u, v, w in links:\n        if w > 0:\n            cap[u][v] += w\n            cap[v][u] !BLANK w
+      total_flow = 0\n    while True:\n        parent = [-1] * total_nodes\n        parent[src] = src\n        q = deque([src])
+          while q and parent[sink] == -1:\n            u = q.popleft()\n            for v in range(total_nodes):\n                if parent[v] == -1 and cap[u][v] !BLANK 0:\n                    parent[v] = u\n                    q.append(v)
+          if parent[sink] == -1:\n            break
+          bottleneck, v = 10**18, sink\n        while v != src:\n            u = parent[v]\n            bottleneck = min(bottleneck, cap[u][v])\n            v = u
+          v = sink\n        while v != src:\n            u = parent[v]\n            cap[u][v] -= bottleneck\n            cap[v][u] !BLANK bottleneck\n            v = u\n        total_flow += bottleneck
+      return !BLANK
+test_fn: min_unmet_supply_demand
